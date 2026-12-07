@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+uploads
+out
+src/generated
+next-env.d.ts
+*.tsbuildinfo

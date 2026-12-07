@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DocumentType {
+  COMMERCIAL_INVOICE
+  PACKING_LIST
+  BILL_OF_LADING
+}
+
+enum DocumentStatus {
+  UPLOADED
+  EXTRACTING
+  EXTRACTED
+  FAILED
+}
+
+enum RunStatus {
+  SUCCEEDED
+  FAILED
+}
+
+/// One shipment = one set of documents that should describe the same goods.
+model Shipment {
+  id          String     @id @default(cuid())
+  reference   String
+  origin      String?
+  destination String?
+  createdAt   DateTime   @default(now())
+  documents   Document[]
+}
+
+model Document {
+  id          String          @id @default(cuid())
+  shipmentId  String
+  shipment    Shipment        @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  type        DocumentType
+  fileName    String
+  filePath    String
+  mimeType    String
+  sizeBytes   Int
+  sha256      String
+  status      DocumentStatus  @default(UPLOADED)
+  createdAt   DateTime        @default(now())
+  extractions ExtractionRun[]
+
+  @@index([shipmentId])
+}
+
+/// Every extraction attempt is kept, so prompt/model versions can be compared in evals later.
+model ExtractionRun {
+  id            String    @id @default(cuid())
+  documentId    String
+  document      Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  model         String
+  promptVersion String
+  status        RunStatus
+  output        Json?
+  warnings      String[]
+  error         String?
+  inputTokens   Int?
+  outputTokens  Int?
+  latencyMs     Int
+  createdAt     DateTime  @default(now())
+
+  @@index([documentId, createdAt])
+}
