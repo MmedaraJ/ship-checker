@@ -1,3 +1,4 @@
+import { demoBlock } from "@/lib/demo";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import type { Prisma } from "@/generated/prisma/client";
@@ -17,6 +18,8 @@ const Body = z.object({
  * every correction is a labeled example for the evals.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const blocked = demoBlock();
+  if (blocked) return blocked;
   const { id } = await params;
   const body = Body.safeParse(await req.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: z.prettifyError(body.error) }, { status: 400 });

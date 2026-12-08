@@ -18,11 +18,13 @@ export function ReviewBar({
   status,
   reviewNote,
   clearBlocker,
+  readOnly = false,
 }: {
   shipmentId: string;
   status: Status;
   reviewNote: string | null;
   clearBlocker: string | null;
+  readOnly?: boolean;
 }) {
   const router = useRouter();
   const [note, setNote] = useState("");
@@ -54,6 +56,7 @@ export function ReviewBar({
           {signedOff && reviewNote && <p className="muted" style={{ margin: "4px 0 0" }}>Note: {reviewNote}</p>}
         </div>
         <button
+          hidden={readOnly}
           className="secondary"
           onClick={() => post(`/api/shipments/${shipmentId}/validate`, undefined, "validate")}
           disabled={!!pending}
@@ -63,7 +66,7 @@ export function ReviewBar({
         </button>
       </div>
 
-      {!signedOff && status !== "NEW" && (
+      {!readOnly && !signedOff && status !== "NEW" && (
         <div className="row" style={{ marginTop: 12 }}>
           <input
             style={{ flex: 1, minWidth: 220 }}

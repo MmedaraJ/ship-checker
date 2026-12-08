@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { NewShipmentForm } from "@/components/NewShipmentForm";
+import { isDemo } from "@/lib/demo";
 
 export const dynamic = "force-dynamic";
 
@@ -14,10 +15,12 @@ export default async function HomePage() {
     <>
       <h1>Shipments</h1>
 
-      <div className="card">
-        <h2>New shipment</h2>
-        <NewShipmentForm />
-      </div>
+      {!isDemo() && (
+        <div className="card">
+          <h2>New shipment</h2>
+          <NewShipmentForm />
+        </div>
+      )}
 
       <div className="card">
         {shipments.length === 0 ? (

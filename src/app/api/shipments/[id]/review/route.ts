@@ -1,3 +1,4 @@
+import { demoBlock } from "@/lib/demo";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -11,6 +12,8 @@ const Review = z.object({
 
 /** Final operator sign-off on a shipment. */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const blocked = demoBlock();
+  if (blocked) return blocked;
   const { id } = await params;
   const parsed = Review.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: z.prettifyError(parsed.error) }, { status: 400 });

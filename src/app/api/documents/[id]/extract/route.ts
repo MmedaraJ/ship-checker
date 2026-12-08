@@ -1,3 +1,4 @@
+import { demoBlock } from "@/lib/demo";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { pipelineErrorResponse, runPipeline } from "@/lib/pipeline/dispatch";
@@ -7,6 +8,8 @@ import type { Step } from "@/temporal/shared";
 export const maxDuration = 300;
 
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const blocked = demoBlock();
+  if (blocked) return blocked;
   const { id } = await params;
 
   const doc = await db.document.findUnique({ where: { id } });

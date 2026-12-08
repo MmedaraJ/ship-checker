@@ -1,3 +1,4 @@
+import { demoBlock } from "@/lib/demo";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -10,6 +11,8 @@ const Decision = z.object({
 
 /** Operator confirms a finding (real problem), dismisses it (false alarm), or reopens it. */
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const blocked = demoBlock();
+  if (blocked) return blocked;
   const { id } = await params;
   const parsed = Decision.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: z.prettifyError(parsed.error) }, { status: 400 });

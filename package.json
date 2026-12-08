@@ -20,7 +20,9 @@
     "eval:hs": "tsx scripts/eval-hs.ts",
     "eval:extract": "tsx scripts/eval-extract.ts",
     "worker": "tsx src/temporal/worker.ts",
-    "test:temporal": "vitest run --config vitest.temporal.config.ts"
+    "test:temporal": "vitest run --config vitest.temporal.config.ts",
+    "demo:export": "tsx scripts/demo-data.ts export",
+    "demo:seed": "tsx scripts/demo-data.ts seed"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.0",

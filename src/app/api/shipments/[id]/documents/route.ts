@@ -1,9 +1,12 @@
+import { demoBlock } from "@/lib/demo";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isDocTypeKey } from "@/lib/schemas";
 import { isAllowedMimeType, MAX_UPLOAD_BYTES, saveUpload } from "@/lib/storage";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const blocked = demoBlock();
+  if (blocked) return blocked;
   const { id: shipmentId } = await params;
 
   const shipment = await db.shipment.findUnique({ where: { id: shipmentId } });

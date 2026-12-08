@@ -14,6 +14,7 @@ import { currentHsSuggestions } from "@/lib/hs/current";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { shipmentSpend, SHIPMENT_BUDGET_USD } from "@/lib/guardrails/budget";
 import { pipelineMode } from "@/lib/pipeline/dispatch";
+import { isDemo } from "@/lib/demo";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,8 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
   const validation = await currentFindings(id);
   const findings = (validation?.findings ?? []) as unknown as FindingView[];
   const signedOff = shipment.status === "CLEARED" || shipment.status === "REJECTED";
+  const readOnly = isDemo();
+  const locked = signedOff || readOnly;
   const uploadedTypes = new Set(shipment.documents.map((d) => d.type));
   const missing = REQUIRED.filter((t) => !uploadedTypes.has(t));
 
@@ -101,7 +104,7 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
         </span>
       </h1>
       <p className="muted shipment-meta">
-        Model spend ${spent.toFixed(3)} of ${SHIPMENT_BUDGET_USD.toFixed(2)} budget · pipeline: {mode}
+        Model spend ${spent.toFixed(3)}{readOnly ? "" : ` of $${SHIPMENT_BUDGET_USD.toFixed(2)} budget · pipeline: ${mode}`}
         {shipment.reviewDueAt && !shipment.escalatedAt && <> · review due {shipment.reviewDueAt.toISOString().slice(0, 16).replace("T", " ")} UTC</>}
         {shipment.escalatedAt && <span className="badge escalated"> Escalated: review deadline missed</span>}{" "}
         <AutoRefresh active={processing} />
@@ -112,15 +115,16 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
         status={shipment.status}
         reviewNote={shipment.reviewNote}
         clearBlocker={validation ? clearBlocker(validation.findings) : "Run the checks first."}
+        readOnly={readOnly}
       />
 
       <FindingsPanel
         findings={findings}
         validatedAt={validation ? validation.createdAt.toISOString().replace("T", " ").slice(0, 16) + " UTC" : null}
-        locked={signedOff}
+        locked={locked}
       />
 
-      <div className="card">
+      <div className="card" hidden={readOnly}>
         <h2>Upload a document</h2>
         <UploadForm shipmentId={shipment.id} />
         {missing.length > 0 && (
@@ -144,8 +148,8 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
               </div>
               <div className="row">
                 <span className={`badge ${doc.status}`}>{doc.status}</span>
-                <ExtractButton documentId={doc.id} hasRun={!!latest} disabled={["QUEUED", "EXTRACTING", "CLASSIFYING"].includes(doc.status)} />
-                {latestGood && !signedOff && <CorrectionEditor documentId={doc.id} output={latestGood.output} />}
+                {!readOnly && <ExtractButton documentId={doc.id} hasRun={!!latest} disabled={["QUEUED", "EXTRACTING", "CLASSIFYING"].includes(doc.status)} />}
+                {latestGood && !locked && <CorrectionEditor documentId={doc.id} output={latestGood.output} />}
               </div>
             </div>
             {latest && (
@@ -171,7 +175,7 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
                 documentId={doc.id}
                 lines={hsByDoc.get(doc.id) ?? []}
                 tariff={tariff}
-                locked={signedOff}
+                locked={locked}
                 tariffLoaded={tariffLoaded}
               />
             )}

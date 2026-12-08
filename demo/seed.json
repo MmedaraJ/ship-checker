@@ -1,0 +1,3861 @@
+{
+  "exportedAt": "2026-12-08T09:45:44.561Z",
+  "shipments": [
+    {
+      "id": "cmxcubayp000564xk7w0bs5ih",
+      "reference": "SC-MIXED-01",
+      "origin": "Hai Phong, VN",
+      "destination": "Onne, NG",
+      "status": "NEEDS_REVIEW",
+      "reviewNote": null,
+      "reviewedAt": null,
+      "reviewDueAt": "2026-12-08T13:43:15.623Z",
+      "escalatedAt": null,
+      "createdAt": "2026-12-07T05:38:57.217Z"
+    },
+    {
+      "id": "cmxe9l1g50000j8xkqu2dvds5",
+      "reference": "SC-TEA-02",
+      "origin": "Hai Phong, VN",
+      "destination": "Onne, NG",
+      "status": "READY",
+      "reviewNote": null,
+      "reviewedAt": null,
+      "reviewDueAt": "2026-12-08T13:39:53.890Z",
+      "escalatedAt": null,
+      "createdAt": "2026-12-08T05:34:11.861Z"
+    },
+    {
+      "id": "cmxeied5w00008gxktos52439",
+      "reference": "SC-ELEC-02",
+      "origin": "Yantian, CN",
+      "destination": "Apapa (Lagos), NG",
+      "status": "NEEDS_REVIEW",
+      "reviewNote": null,
+      "reviewedAt": null,
+      "reviewDueAt": "2026-12-08T13:41:52.555Z",
+      "escalatedAt": null,
+      "createdAt": "2026-12-08T09:40:56.996Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "cmxe9m8450002j8xkiexr036f",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "type": "COMMERCIAL_INVOICE",
+      "fileName": "SC-TEA-02-invoice.pdf",
+      "filePath": "demo/2ffd3898be42e6d26643c23bf54a12a70bb665b7c10d9e2b5b158b4699e0f238",
+      "mimeType": "application/pdf",
+      "sizeBytes": 3200,
+      "sha256": "2ffd3898be42e6d26643c23bf54a12a70bb665b7c10d9e2b5b158b4699e0f238",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T05:35:07.157Z"
+    },
+    {
+      "id": "cmxcuchnw000664xkietdthyn",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "type": "COMMERCIAL_INVOICE",
+      "fileName": "SC-ELEC-01-invoice.pdf",
+      "filePath": "demo/d089150718f5750a9b885456cfcd480993e0cc9e95d0bdd6eb1465ed8b952d0a",
+      "mimeType": "application/pdf",
+      "sizeBytes": 3220,
+      "sha256": "d089150718f5750a9b885456cfcd480993e0cc9e95d0bdd6eb1465ed8b952d0a",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-07T05:39:52.556Z"
+    },
+    {
+      "id": "cmxcucrb2000764xkf9g6te46",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "type": "PACKING_LIST",
+      "fileName": "SC-ELEC-01-packing-list.pdf",
+      "filePath": "demo/567dc3bc6b66af5d6b0cf3caed1123d4428461e037e33dcb01e0b774821f0d11",
+      "mimeType": "application/pdf",
+      "sizeBytes": 2912,
+      "sha256": "567dc3bc6b66af5d6b0cf3caed1123d4428461e037e33dcb01e0b774821f0d11",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-07T05:40:05.054Z"
+    },
+    {
+      "id": "cmxe9lxkb0001j8xk103ygrj1",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "type": "PURCHASE_ORDER",
+      "fileName": "SC-TEA-02-purchase-order.pdf",
+      "filePath": "demo/c45b170f9b8491e6bf427a76f8c675bb713a6d844a61320d79fa44f765f83d62",
+      "mimeType": "application/pdf",
+      "sizeBytes": 2762,
+      "sha256": "c45b170f9b8491e6bf427a76f8c675bb713a6d844a61320d79fa44f765f83d62",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T05:34:53.483Z"
+    },
+    {
+      "id": "cmxe9mgzs0003j8xkczzmcka5",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "type": "PACKING_LIST",
+      "fileName": "SC-TEA-02-packing-list.pdf",
+      "filePath": "demo/fdcec74eadf0a10f3b70939aaaeb244c7cdaa038193ae680f13a7ca283fb12e3",
+      "mimeType": "application/pdf",
+      "sizeBytes": 2809,
+      "sha256": "fdcec74eadf0a10f3b70939aaaeb244c7cdaa038193ae680f13a7ca283fb12e3",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T05:35:18.665Z"
+    },
+    {
+      "id": "cmxe9mp6q0004j8xkqxkc27w5",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "type": "BILL_OF_LADING",
+      "fileName": "SC-TEA-02-bill-of-lading.pdf",
+      "filePath": "demo/d82d07adf9eaf3b166dcea7acd16ced6a9c4cc7ba453b3b242534713392ac10a",
+      "mimeType": "application/pdf",
+      "sizeBytes": 3007,
+      "sha256": "d82d07adf9eaf3b166dcea7acd16ced6a9c4cc7ba453b3b242534713392ac10a",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T05:35:29.282Z"
+    },
+    {
+      "id": "cmxeifdvj00048gxk0z5opqii",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "type": "PURCHASE_ORDER",
+      "fileName": "SC-ELEC-02-purchase-order.pdf",
+      "filePath": "demo/39316a2afebe5fb233142f11b1c186bf25c863959d44cf921d99933a3846d97c",
+      "mimeType": "application/pdf",
+      "sizeBytes": 2869,
+      "sha256": "39316a2afebe5fb233142f11b1c186bf25c863959d44cf921d99933a3846d97c",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T09:41:44.575Z"
+    },
+    {
+      "id": "cmxeif7oj00038gxkcxg32dra",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "type": "BILL_OF_LADING",
+      "fileName": "SC-ELEC-02-bill-of-lading.pdf",
+      "filePath": "demo/898523bf9ec3d1af19f4838a3b65f8a42a9da8394fd15844c34a9112122eddc3",
+      "mimeType": "application/pdf",
+      "sizeBytes": 3028,
+      "sha256": "898523bf9ec3d1af19f4838a3b65f8a42a9da8394fd15844c34a9112122eddc3",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T09:41:36.547Z"
+    },
+    {
+      "id": "cmxeiewb000028gxk4p7ro22g",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "type": "PACKING_LIST",
+      "fileName": "SC-ELEC-02-packing-list.pdf",
+      "filePath": "demo/731927288e4c6ec5fe73247a5e3c31c48474f83a387da9bc51c66d8ba7a54789",
+      "mimeType": "application/pdf",
+      "sizeBytes": 2990,
+      "sha256": "731927288e4c6ec5fe73247a5e3c31c48474f83a387da9bc51c66d8ba7a54789",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T09:41:21.804Z"
+    },
+    {
+      "id": "cmxeih4qw00068gxkhju9s3k6",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "type": "PURCHASE_ORDER",
+      "fileName": "SC-TEA-01-purchase-order.pdf",
+      "filePath": "demo/f039e3680cc57e3f6ab4ae73df042947f76d875d36474973bb8e1f4ddb368b99",
+      "mimeType": "application/pdf",
+      "sizeBytes": 2762,
+      "sha256": "f039e3680cc57e3f6ab4ae73df042947f76d875d36474973bb8e1f4ddb368b99",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T09:43:06.056Z"
+    },
+    {
+      "id": "cmxeign6x00058gxkeeizvnsw",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "type": "BILL_OF_LADING",
+      "fileName": "SC-TEA-01-bill-of-lading.pdf",
+      "filePath": "demo/b91f84d4a0c77e195b164f684d07478f0db813849ef76972919dfc19649e6844",
+      "mimeType": "application/pdf",
+      "sizeBytes": 3008,
+      "sha256": "b91f84d4a0c77e195b164f684d07478f0db813849ef76972919dfc19649e6844",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T09:42:43.305Z"
+    },
+    {
+      "id": "cmxeiempf00018gxkkl5a5mne",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "type": "COMMERCIAL_INVOICE",
+      "fileName": "SC-ELEC-02-invoice.pdf",
+      "filePath": "demo/e946152e53a3cf4b0d90af9c358b94dbca4562bf82ea1c5e420cfaa55173a92d",
+      "mimeType": "application/pdf",
+      "sizeBytes": 3292,
+      "sha256": "e946152e53a3cf4b0d90af9c358b94dbca4562bf82ea1c5e420cfaa55173a92d",
+      "status": "EXTRACTED",
+      "createdAt": "2026-12-08T09:41:09.363Z"
+    }
+  ],
+  "extractionRuns": [
+    {
+      "id": "cmxcucxq4000864xkdyzslbj9",
+      "documentId": "cmxcuchnw000664xkietdthyn",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "buyer": {
+          "name": "Marina Gadgets Nigeria Ltd",
+          "address": "22 Kosoko Street, Lagos Island, Lagos, Nigeria",
+          "country": "Nigeria"
+        },
+        "total": 27650,
+        "seller": {
+          "name": "Shenzhen Brightvolt Electronics Co., Ltd.",
+          "address": "Building B3, Bantian Tech Park, Longgang District, Shenzhen, China",
+          "country": "China"
+        },
+        "freight": null,
+        "currency": "USD",
+        "incoterm": "FOB",
+        "poNumber": "MGN-4471",
+        "subtotal": 27650,
+        "insurance": null,
+        "lineItems": [
+          {
+            "unit": "PCS",
+            "amount": 7050,
+            "hsCode": "8504.40",
+            "quantity": 3000,
+            "unitPrice": 2.35,
+            "description": "USB-C fast charger 20W, white"
+          },
+          {
+            "unit": "PCS",
+            "amount": 10200,
+            "hsCode": "8507.60",
+            "quantity": 1500,
+            "unitPrice": 6.8,
+            "description": "Power bank 10000mAh, Li-ion"
+          },
+          {
+            "unit": "PCS",
+            "amount": 8300,
+            "hsCode": "8518.30",
+            "quantity": 2000,
+            "unitPrice": 4.15,
+            "description": "Wireless earbuds TWS-210 with charging case"
+          },
+          {
+            "unit": "PCS",
+            "amount": 2100,
+            "hsCode": "8544.42",
+            "quantity": 5000,
+            "unitPrice": 0.42,
+            "description": "USB-C to USB-C cable 1m"
+          }
+        ],
+        "invoiceDate": "2026-11-25",
+        "incotermPlace": "Shenzhen (Yantian)",
+        "invoiceNumber": "BV-2026-11583",
+        "countryOfOrigin": "China"
+      },
+      "warnings": [],
+      "error": null,
+      "inputTokens": 3825,
+      "outputTokens": 1092,
+      "latencyMs": 6634,
+      "costUsd": null,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-07T05:40:13.373Z"
+    },
+    {
+      "id": "cmxcucy7l000964xkjxq2ckze",
+      "documentId": "cmxcucrb2000764xkf9g6te46",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "date": "2026-11-25",
+        "items": [
+          {
+            "unit": "PCS",
+            "packages": 30,
+            "quantity": 3000,
+            "netWeight": {
+              "unit": "KG",
+              "value": 270
+            },
+            "description": "USB-C fast charger 20W, white",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 312
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 50,
+            "quantity": 1500,
+            "netWeight": {
+              "unit": "KG",
+              "value": 375
+            },
+            "description": "Power bank 10000mAh, Li-ion",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 431.5
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 40,
+            "quantity": 2000,
+            "netWeight": {
+              "unit": "KG",
+              "value": 160
+            },
+            "description": "Wireless earbuds TWS-210 with charging case",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 198
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 25,
+            "quantity": 5000,
+            "netWeight": {
+              "unit": "KG",
+              "value": 150
+            },
+            "description": "USB-C to USB-C cable 1m",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 171
+            },
+            "packageType": "CARTON"
+          }
+        ],
+        "shipper": {
+          "name": "Shenzhen Brightvolt Electronics Co., Ltd.",
+          "address": "Building B3, Bantian Tech Park, Longgang District, Shenzhen, China",
+          "country": "China"
+        },
+        "consignee": {
+          "name": "Marina Gadgets Nigeria Ltd",
+          "address": "22 Kosoko Street, Lagos Island, Lagos, Nigeria",
+          "country": "Nigeria"
+        },
+        "invoiceNumber": "BV-2026-11583",
+        "totalPackages": 145,
+        "totalNetWeight": {
+          "unit": "KG",
+          "value": 955
+        },
+        "totalVolumeCbm": 9.4,
+        "totalGrossWeight": {
+          "unit": "KG",
+          "value": 1112.5
+        },
+        "packingListNumber": "BV-PL-11583"
+      },
+      "warnings": [],
+      "error": null,
+      "inputTokens": 3897,
+      "outputTokens": 1155,
+      "latencyMs": 6487,
+      "costUsd": null,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-07T05:40:14.001Z"
+    },
+    {
+      "id": "cmxe9mvf30005j8xk2ulohj92",
+      "documentId": "cmxe9lxkb0001j8xk103ygrj1",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "buyer": {
+          "name": "Ibom Fresh Trading Ltd",
+          "address": "14 Oron Road, Uyo, Akwa Ibom State, Nigeria",
+          "country": "Nigeria"
+        },
+        "total": 13730,
+        "poDate": "2026-10-30",
+        "seller": {
+          "name": "Thai Nguyen Highland Tea JSC",
+          "address": "Lot 12, Song Cong Industrial Park, Thai Nguyen, Vietnam",
+          "country": "Vietnam"
+        },
+        "currency": "USD",
+        "incoterm": "CIF",
+        "poNumber": "IFT-PO-0093",
+        "lineItems": [
+          {
+            "unit": "BAG",
+            "amount": 5760,
+            "quantity": 1200,
+            "unitPrice": 4.8,
+            "description": "Thai Nguyen green tea, loose leaf, 500g bag"
+          },
+          {
+            "unit": "PCS",
+            "amount": 5000,
+            "quantity": 800,
+            "unitPrice": 6.25,
+            "description": "Oolong tea, vacuum packed, 250g"
+          },
+          {
+            "unit": "BOX",
+            "amount": 2970,
+            "quantity": 300,
+            "unitPrice": 9.9,
+            "description": "Lotus-scented green tea gift box, 200g"
+          }
+        ],
+        "incotermPlace": "Onne Port, Nigeria"
+      },
+      "warnings": [],
+      "error": null,
+      "inputTokens": 3423,
+      "outputTokens": 784,
+      "latencyMs": 5294,
+      "costUsd": null,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T05:35:37.359Z"
+    },
+    {
+      "id": "cmxe9mvq8000aj8xkcpphfaq0",
+      "documentId": "cmxe9mgzs0003j8xkczzmcka5",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "date": "2026-11-18",
+        "items": [
+          {
+            "unit": "BAG",
+            "packages": 60,
+            "quantity": 1200,
+            "netWeight": {
+              "unit": "KG",
+              "value": 600
+            },
+            "description": "Thai Nguyen green tea, loose leaf, 500g bag",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 672
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 40,
+            "quantity": 780,
+            "netWeight": {
+              "unit": "KG",
+              "value": 200
+            },
+            "description": "Oolong tea, vacuum packed, 250g",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 236
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "BOX",
+            "packages": 25,
+            "quantity": 300,
+            "netWeight": {
+              "unit": "KG",
+              "value": 60
+            },
+            "description": "Lotus-scented green tea gift box, 200g",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 98.5
+            },
+            "packageType": "CARTON"
+          }
+        ],
+        "shipper": {
+          "name": "Thai Nguyen Highland Tea JSC",
+          "address": "Lot 12, Song Cong Industrial Park, Thai Nguyen, Vietnam",
+          "country": "Vietnam"
+        },
+        "consignee": {
+          "name": "Ibom Fresh Trading Ltd",
+          "address": "14 Oron Road, Uyo, Akwa Ibom State, Nigeria",
+          "country": "Nigeria"
+        },
+        "invoiceNumber": "TNH-INV-2026-0452",
+        "totalPackages": 125,
+        "totalNetWeight": {
+          "unit": "KG",
+          "value": 860
+        },
+        "totalVolumeCbm": 6.8,
+        "totalGrossWeight": {
+          "unit": "KG",
+          "value": 1006.5
+        },
+        "packingListNumber": "TNH-PL-2026-0452"
+      },
+      "warnings": [],
+      "error": null,
+      "inputTokens": 3867,
+      "outputTokens": 837,
+      "latencyMs": 4984,
+      "costUsd": null,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T05:35:37.760Z"
+    },
+    {
+      "id": "cmxe9mw20000ej8xkcf9z5d3q",
+      "documentId": "cmxe9m8450002j8xkiexr036f",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "buyer": {
+          "name": "Ibom Fresh Trading Ltd",
+          "address": "14 Oron Road, Uyo, Akwa Ibom State, Nigeria",
+          "country": "Nigeria"
+        },
+        "total": 15625,
+        "seller": {
+          "name": "Thai Nguyen Highland Tea JSC",
+          "address": "Lot 12, Song Cong Industrial Park, Thai Nguyen, Vietnam",
+          "country": "Vietnam"
+        },
+        "freight": 1450,
+        "currency": "USD",
+        "incoterm": "CIF",
+        "poNumber": "IFT-PO-0093",
+        "subtotal": 14090,
+        "insurance": 85,
+        "lineItems": [
+          {
+            "unit": "BAG",
+            "amount": 6120,
+            "hsCode": "0902.10",
+            "quantity": 1200,
+            "unitPrice": 5.1,
+            "description": "Thai Nguyen green tea, loose leaf, 500g bag"
+          },
+          {
+            "unit": "PCS",
+            "amount": 5000,
+            "hsCode": "0902.30",
+            "quantity": 800,
+            "unitPrice": 6.25,
+            "description": "Oolong tea, vacuum packed, 250g"
+          },
+          {
+            "unit": "BOX",
+            "amount": 2970,
+            "hsCode": "0902.10",
+            "quantity": 300,
+            "unitPrice": 9.9,
+            "description": "Lotus-scented green tea gift box, 200g"
+          }
+        ],
+        "invoiceDate": "2026-11-18",
+        "incotermPlace": "Onne Port, Nigeria",
+        "invoiceNumber": "TNH-INV-2026-0452",
+        "countryOfOrigin": "Vietnam"
+      },
+      "warnings": [],
+      "error": null,
+      "inputTokens": 3802,
+      "outputTokens": 989,
+      "latencyMs": 6045,
+      "costUsd": null,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T05:35:38.184Z"
+    },
+    {
+      "id": "cmxe9mxv1000jj8xkpd6ba6nh",
+      "documentId": "cmxe9mp6q0004j8xkqxkc27w5",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "carrier": "Blue Lotus Shipping Line",
+        "shipper": {
+          "name": "Thai Nguyen Highland Tea JSC",
+          "address": "Lot 12, Song Cong Industrial Park, Thai Nguyen, Vietnam",
+          "country": "Vietnam"
+        },
+        "blNumber": "BLSL2612HPONN11",
+        "incoterm": null,
+        "packages": 125,
+        "consignee": {
+          "name": "Ibom Fresh Trading Ltd",
+          "address": "14 Oron Road, Uyo, Akwa Ibom State, Nigeria",
+          "country": "Nigeria"
+        },
+        "volumeCbm": 6.8,
+        "vesselName": "MV LOTUS HARMONY",
+        "dateOfIssue": "2026-11-18",
+        "grossWeight": {
+          "unit": "KG",
+          "value": 1106.5
+        },
+        "notifyParty": {
+          "name": "SAME AS CONSIGNEE",
+          "address": null,
+          "country": null
+        },
+        "onBoardDate": null,
+        "packageType": "CARTONS",
+        "sealNumbers": [
+          "VN882301"
+        ],
+        "freightTerms": "PREPAID",
+        "placeOfIssue": "Hai Phong, Vietnam",
+        "voyageNumber": "047W",
+        "bookingNumber": null,
+        "portOfLoading": "Hai Phong, Vietnam",
+        "placeOfDelivery": null,
+        "portOfDischarge": "Onne, Nigeria",
+        "containerNumbers": [
+          "BLSU4417203"
+        ],
+        "goodsDescription": "VIETNAMESE TEA"
+      },
+      "warnings": [
+        "Notify party is printed as 'SAME AS CONSIGNEE'; no separate notify party details given.",
+        "No on-board date, booking number, or place of delivery printed on the document."
+      ],
+      "error": null,
+      "inputTokens": 4162,
+      "outputTokens": 1182,
+      "latencyMs": 7060,
+      "costUsd": null,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T05:35:40.525Z"
+    },
+    {
+      "id": "cmxeifjzw0007mtxkkyj6fzur",
+      "documentId": "cmxeifdvj00048gxk0z5opqii",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "buyer": {
+          "name": "Marina Gadgets Nigeria Ltd",
+          "address": "22 Kosoko Street, Lagos Island, Lagos, Nigeria",
+          "country": "Nigeria"
+        },
+        "total": 27650,
+        "poDate": null,
+        "seller": {
+          "name": "Shenzhen Brightvolt Electronics Co., Ltd.",
+          "address": "Building B3, Bantian Tech Park, Longgang District, Shenzhen, China",
+          "country": "China"
+        },
+        "currency": "USD",
+        "incoterm": "FOB",
+        "poNumber": "MGN-4471",
+        "lineItems": [
+          {
+            "unit": "PCS",
+            "amount": 7050,
+            "quantity": 3000,
+            "unitPrice": 2.35,
+            "description": "USB-C fast charger 20W, white"
+          },
+          {
+            "unit": "PCS",
+            "amount": 10200,
+            "quantity": 1500,
+            "unitPrice": 6.8,
+            "description": "Power bank 10000mAh, Li-ion"
+          },
+          {
+            "unit": "PCS",
+            "amount": 8300,
+            "quantity": 2000,
+            "unitPrice": 4.15,
+            "description": "Wireless earbuds TWS-210 with charging case"
+          },
+          {
+            "unit": "PCS",
+            "amount": 2100,
+            "quantity": 5000,
+            "unitPrice": 0.42,
+            "description": "USB-C to USB-C cable 1m"
+          }
+        ],
+        "incotermPlace": "Shenzhen (Yantian)"
+      },
+      "warnings": [
+        "PO Date printed as 02/11/2026 is ambiguous (could be 2 November 2026 or 11 February 2026); date left null.",
+        "Quantities printed with '.' as thousands separator (e.g. 3.000) and prices with ',' as decimal separator; interpreted as European format (3.000 = 3000 pcs). Line amounts and total are consistent with this reading."
+      ],
+      "error": null,
+      "inputTokens": 3454,
+      "outputTokens": 753,
+      "latencyMs": 4642,
+      "costUsd": 0.014438,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T09:41:52.508Z"
+    },
+    {
+      "id": "cmxeifkur000cmtxk0u6ut8av",
+      "documentId": "cmxeif7oj00038gxkcxg32dra",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "carrier": "Pearl River Container Lines",
+        "shipper": {
+          "name": "Shenzhen Brightvolt Electronics Co., Ltd.",
+          "address": "Building B3, Bantian Tech Park, Longgang District, Shenzhen, China",
+          "country": "China"
+        },
+        "blNumber": "PRCL25YTNAPP1164",
+        "incoterm": null,
+        "packages": 165,
+        "consignee": {
+          "name": "Harbour Point Imports Ltd",
+          "address": "5 Creek Road, Apapa, Lagos, Nigeria",
+          "country": "Nigeria"
+        },
+        "volumeCbm": 9.4,
+        "vesselName": "MV CORAL PIONEER",
+        "dateOfIssue": "2026-11-25",
+        "grossWeight": {
+          "unit": "KG",
+          "value": 1358.5
+        },
+        "notifyParty": {
+          "name": "SAME AS CONSIGNEE",
+          "address": null,
+          "country": null
+        },
+        "onBoardDate": null,
+        "packageType": "CARTONS",
+        "sealNumbers": [
+          "CN553918"
+        ],
+        "freightTerms": "COLLECT",
+        "placeOfIssue": "Yantian, Shenzhen, China",
+        "voyageNumber": "112S",
+        "bookingNumber": null,
+        "portOfLoading": "Yantian, Shenzhen, China",
+        "placeOfDelivery": null,
+        "portOfDischarge": "Apapa, Lagos, Nigeria",
+        "containerNumbers": [
+          "PRCU7731045"
+        ],
+        "goodsDescription": "CONSUMER ELECTRONICS ACCESSORIES"
+      },
+      "warnings": [
+        "Date of issue 25/11/2026 is in the future relative to typical processing; verify. Day > 12 so DD/MM/YYYY is unambiguous.",
+        "Notify party printed as 'SAME AS CONSIGNEE'; no separate details.",
+        "No on-board date printed.",
+        "Weight and volume printed in European format (1.358,5 KG; 9,4 CBM), interpreted as 1358.5 and 9.4."
+      ],
+      "error": null,
+      "inputTokens": 4175,
+      "outputTokens": 1057,
+      "latencyMs": 6413,
+      "costUsd": 0.01892,
+      "guardrailFlags": [
+        {
+          "code": "CONTAINER_CHECK_DIGIT",
+          "path": "containerNumbers[0]",
+          "message": "\"PRCU7731045\" fails the ISO 6346 check digit: probably misread. Compare with the document.",
+          "severity": "WARNING"
+        }
+      ],
+      "createdAt": "2026-12-08T09:41:53.619Z"
+    },
+    {
+      "id": "cmxeiflh0000hmtxkh5uls1oe",
+      "documentId": "cmxeiewb000028gxk4p7ro22g",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "date": "2026-11-25",
+        "items": [
+          {
+            "unit": "PCS",
+            "packages": 30,
+            "quantity": 3000,
+            "netWeight": {
+              "unit": "KG",
+              "value": 270
+            },
+            "description": "USB-C fast charger 20W, white",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 312
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 50,
+            "quantity": 1500,
+            "netWeight": {
+              "unit": "KG",
+              "value": 375
+            },
+            "description": "Power bank 10000mAh, Li-ion",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 431.5
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 40,
+            "quantity": 2000,
+            "netWeight": {
+              "unit": "KG",
+              "value": 160
+            },
+            "description": "Wireless earbuds TWS-210 with charging case",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 198
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 25,
+            "quantity": 5000,
+            "netWeight": {
+              "unit": "KG",
+              "value": 150
+            },
+            "description": "USB-C to USB-C cable 1m",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 171
+            },
+            "packageType": "CARTON"
+          },
+          {
+            "unit": "PCS",
+            "packages": 20,
+            "quantity": 400,
+            "netWeight": {
+              "unit": "KG",
+              "value": 220
+            },
+            "description": "Bluetooth speaker BS-05, black",
+            "grossWeight": {
+              "unit": "KG",
+              "value": 246
+            },
+            "packageType": "CARTON"
+          }
+        ],
+        "shipper": {
+          "name": "Shenzhen Brightvolt Electronics Co., Ltd.",
+          "address": "Building B3, Bantian Tech Park, Longgang District, Shenzhen, China",
+          "country": "China"
+        },
+        "consignee": {
+          "name": "Marina Gadgets Nigeria Ltd",
+          "address": "22 Kosoko Street, Lagos Island, Lagos, Nigeria",
+          "country": "Nigeria"
+        },
+        "invoiceNumber": "BV-2026-11640",
+        "totalPackages": 165,
+        "totalNetWeight": {
+          "unit": "KG",
+          "value": 1175
+        },
+        "totalVolumeCbm": 9.4,
+        "totalGrossWeight": {
+          "unit": "KG",
+          "value": 1358.5
+        },
+        "packingListNumber": "BV-PL-11640"
+      },
+      "warnings": [],
+      "error": null,
+      "inputTokens": 3931,
+      "outputTokens": 1270,
+      "latencyMs": 7800,
+      "costUsd": 0.020562,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T09:41:54.420Z"
+    },
+    {
+      "id": "cmxeifly8000lmtxk8zam7d3m",
+      "documentId": "cmxeiempf00018gxkkl5a5mne",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "buyer": {
+          "name": "Marina Gadgets Nigeria Ltd",
+          "address": "22 Kosoko Street, Lagos Island, Lagos, Nigeria",
+          "country": "Nigeria"
+        },
+        "total": 31530,
+        "seller": {
+          "name": "Shenzhen Brightvolt Electronics Co., Ltd.",
+          "address": "Building B3, Bantian Tech Park, Longgang District, Shenzhen, China",
+          "country": "China"
+        },
+        "freight": null,
+        "currency": "USD",
+        "incoterm": "FOB",
+        "poNumber": "MGN-4471",
+        "subtotal": 30530,
+        "insurance": null,
+        "lineItems": [
+          {
+            "unit": "PCS",
+            "amount": 7050,
+            "hsCode": "8504.40",
+            "quantity": 3000,
+            "unitPrice": 2.35,
+            "description": "USB-C fast charger 20W, white"
+          },
+          {
+            "unit": "PCS",
+            "amount": 10200,
+            "hsCode": "8507.60",
+            "quantity": 1500,
+            "unitPrice": 6.8,
+            "description": "Power bank 10000mAh, Li-ion"
+          },
+          {
+            "unit": "PCS",
+            "amount": 8300,
+            "hsCode": "8518.30",
+            "quantity": 2000,
+            "unitPrice": 4.15,
+            "description": "Wireless earbuds TWS-210 with charging case"
+          },
+          {
+            "unit": "PCS",
+            "amount": 2100,
+            "hsCode": "8544.42",
+            "quantity": 5000,
+            "unitPrice": 0.42,
+            "description": "USB-C to USB-C cable 1m"
+          },
+          {
+            "unit": "PCS",
+            "amount": 2880,
+            "hsCode": "8518.22",
+            "quantity": 400,
+            "unitPrice": 7.2,
+            "description": "Bluetooth speaker BS-05, black"
+          }
+        ],
+        "invoiceDate": "2026-11-25",
+        "incotermPlace": "Shenzhen (Yantian)",
+        "invoiceNumber": "BV-2026-11640",
+        "countryOfOrigin": "China"
+      },
+      "warnings": [
+        "TOTAL (31.530,00) does not equal Subtotal (30.530,00); difference of 1,000.00 with no freight, insurance or other charge line shown on the invoice.",
+        "Numbers are in European format (e.g. quantity 3.000 interpreted as 3000 PCS, 2,35 as 2.35). Quantity 400 on line 5 is printed without a thousands separator, which is consistent with 400 pieces; line amounts reconcile with this interpretation."
+      ],
+      "error": null,
+      "inputTokens": 3860,
+      "outputTokens": 1346,
+      "latencyMs": 8419,
+      "costUsd": 0.02118,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T09:41:55.040Z"
+    },
+    {
+      "id": "cmxeihc37000smtxkpu3c9wpu",
+      "documentId": "cmxeih4qw00068gxkhju9s3k6",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "buyer": {
+          "name": "Ibom Fresh Trading Ltd",
+          "address": "14 Oron Road, Uyo, Akwa Ibom State, Nigeria",
+          "country": "Nigeria"
+        },
+        "total": 13730,
+        "poDate": "2026-10-30",
+        "seller": {
+          "name": "Thai Nguyen Highland Tea JSC",
+          "address": "Lot 12, Song Cong Industrial Park, Thai Nguyen, Vietnam",
+          "country": "Vietnam"
+        },
+        "currency": "USD",
+        "incoterm": "CIF",
+        "poNumber": "IFT-PO-0093",
+        "lineItems": [
+          {
+            "unit": "BAG",
+            "amount": 5760,
+            "quantity": 1200,
+            "unitPrice": 4.8,
+            "description": "Thai Nguyen green tea, loose leaf, 500g bag"
+          },
+          {
+            "unit": "PCS",
+            "amount": 5000,
+            "quantity": 800,
+            "unitPrice": 6.25,
+            "description": "Oolong tea, vacuum packed, 250g"
+          },
+          {
+            "unit": "BOX",
+            "amount": 2970,
+            "quantity": 300,
+            "unitPrice": 9.9,
+            "description": "Lotus-scented green tea gift box, 200g"
+          }
+        ],
+        "incotermPlace": "Onne Port, Nigeria"
+      },
+      "warnings": [],
+      "error": null,
+      "inputTokens": 3423,
+      "outputTokens": 805,
+      "latencyMs": 4721,
+      "costUsd": 0.014896,
+      "guardrailFlags": null,
+      "createdAt": "2026-12-08T09:43:15.571Z"
+    },
+    {
+      "id": "cmxeihc6s0014mtxkvifsuvv5",
+      "documentId": "cmxeign6x00058gxkeeizvnsw",
+      "source": "MODEL",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "status": "SUCCEEDED",
+      "output": {
+        "carrier": "Blue Lotus Shipping Line",
+        "shipper": {
+          "name": "Thai Nguyen Highland Tea JSC",
+          "address": "Lot 12, Song Cong Industrial Park, Thai Nguyen, Vietnam",
+          "country": "Vietnam"
+        },
+        "blNumber": "BLSL2611HPONN04",
+        "incoterm": null,
+        "packages": 125,
+        "consignee": {
+          "name": "Ibom Fresh Trading Ltd",
+          "address": "14 Oron Road, Uyo, Akwa Ibom State, Nigeria",
+          "country": "Nigeria"
+        },
+        "volumeCbm": 6.8,
+        "vesselName": "MV LOTUS HARMONY",
+        "dateOfIssue": "2026-11-18",
+        "grossWeight": {
+          "unit": "KG",
+          "value": 1006.5
+        },
+        "notifyParty": {
+          "name": "SAME AS CONSIGNEE",
+          "address": null,
+          "country": null
+        },
+        "onBoardDate": null,
+        "packageType": "CARTONS",
+        "sealNumbers": [
+          "VN882301"
+        ],
+        "freightTerms": "PREPAID",
+        "placeOfIssue": "Hai Phong, Vietnam",
+        "voyageNumber": "047W",
+        "bookingNumber": null,
+        "portOfLoading": "Hai Phong, Vietnam",
+        "placeOfDelivery": null,
+        "portOfDischarge": "Onne, Nigeria",
+        "containerNumbers": [
+          "BLSU4417203"
+        ],
+        "goodsDescription": "VIETNAMESE TEA"
+      },
+      "warnings": [
+        "No on-board date printed on the document.",
+        "Notify party is stated as 'SAME AS CONSIGNEE' rather than given in full."
+      ],
+      "error": null,
+      "inputTokens": 4162,
+      "outputTokens": 951,
+      "latencyMs": 5556,
+      "costUsd": 0.017834,
+      "guardrailFlags": [
+        {
+          "code": "CONTAINER_CHECK_DIGIT",
+          "path": "containerNumbers[0]",
+          "message": "\"BLSU4417203\" fails the ISO 6346 check digit: probably misread. Compare with the document.",
+          "severity": "WARNING"
+        }
+      ],
+      "createdAt": "2026-12-08T09:43:15.700Z"
+    }
+  ],
+  "hsSuggestions": [
+    {
+      "id": "cmxeid0ex0000mtxkikxzoign",
+      "documentId": "cmxe9m8450002j8xkiexr036f",
+      "lineIndex": 0,
+      "lineDescription": "Thai Nguyen green tea, loose leaf, 500g bag",
+      "printedCode": "090210",
+      "status": "SUGGESTED",
+      "queries": {
+        "queries": [
+          "Thai Nguyen green tea, loose leaf, 500g bag",
+          "green tea (not fermented) in immediate packings of a content not exceeding 3 kg",
+          "green tea in packings exceeding 3 kg",
+          "tea, whether or not flavoured, green tea unfermented"
+        ],
+        "guardrailNotes": [],
+        "likelyChapters": [
+          "09"
+        ]
+      },
+      "candidates": [
+        {
+          "code": "090210",
+          "score": 0.1301
+        },
+        {
+          "code": "090230",
+          "score": 0.128
+        },
+        {
+          "code": "090220",
+          "score": 0.128
+        },
+        {
+          "code": "090240",
+          "score": 0.126
+        },
+        {
+          "code": "090300",
+          "score": 0.0725
+        },
+        {
+          "code": "090520",
+          "score": 0.0714
+        },
+        {
+          "code": "090510",
+          "score": 0.0704
+        },
+        {
+          "code": "090812",
+          "score": 0.0694
+        },
+        {
+          "code": "090822",
+          "score": 0.0685
+        },
+        {
+          "code": "090832",
+          "score": 0.0676
+        },
+        {
+          "code": "090811",
+          "score": 0.0535
+        },
+        {
+          "code": "090821",
+          "score": 0.0528
+        },
+        {
+          "code": "210120",
+          "score": 0.0446
+        },
+        {
+          "code": "090831",
+          "score": 0.0411
+        },
+        {
+          "code": "091020",
+          "score": 0.0405
+        },
+        {
+          "code": "091030",
+          "score": 0.04
+        },
+        {
+          "code": "630520",
+          "score": 0.0389
+        },
+        {
+          "code": "380862",
+          "score": 0.0308
+        },
+        {
+          "code": "380869",
+          "score": 0.0303
+        },
+        {
+          "code": "380861",
+          "score": 0.029
+        },
+        {
+          "code": "970690",
+          "score": 0.029
+        },
+        {
+          "code": "370253",
+          "score": 0.0282
+        },
+        {
+          "code": "540411",
+          "score": 0.0276
+        },
+        {
+          "code": "540412",
+          "score": 0.0272
+        },
+        {
+          "code": "540419",
+          "score": 0.0269
+        }
+      ],
+      "suggestions": [
+        {
+          "code": "090210",
+          "reasoning": "Green (unfermented) loose-leaf tea in a 500g immediate package, which is within the 3kg limit. This matches heading 0902, subheading 'Tea, green (not fermented), in immediate packings of a content not exceeding 3kg'.",
+          "confidence": 0.96
+        }
+      ],
+      "missingInfo": null,
+      "error": null,
+      "chosenCode": null,
+      "decisionNote": null,
+      "decidedAt": null,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "hs-v1",
+      "inputTokens": 4081,
+      "outputTokens": 328,
+      "latencyMs": 5811,
+      "costUsd": 0.011442,
+      "createdAt": "2026-12-08T09:39:53.817Z"
+    },
+    {
+      "id": "cmxeid0ex0001mtxkw8euaasz",
+      "documentId": "cmxe9m8450002j8xkiexr036f",
+      "lineIndex": 1,
+      "lineDescription": "Oolong tea, vacuum packed, 250g",
+      "printedCode": "090230",
+      "status": "SUGGESTED",
+      "queries": {
+        "queries": [
+          "Oolong tea, vacuum packed, 250g",
+          "tea, partly fermented, in immediate packings of a content not exceeding 3 kg",
+          "oolong tea fermented partly packaged",
+          "green tea (not fermented) or black tea (fermented) and partly fermented tea",
+          "tea whether or not flavoured"
+        ],
+        "guardrailNotes": [],
+        "likelyChapters": [
+          "09"
+        ]
+      },
+      "candidates": [
+        {
+          "code": "090230",
+          "score": 0.1639
+        },
+        {
+          "code": "090240",
+          "score": 0.1613
+        },
+        {
+          "code": "090210",
+          "score": 0.1539
+        },
+        {
+          "code": "090220",
+          "score": 0.1515
+        },
+        {
+          "code": "090300",
+          "score": 0.0758
+        },
+        {
+          "code": "090520",
+          "score": 0.0747
+        },
+        {
+          "code": "090510",
+          "score": 0.0736
+        },
+        {
+          "code": "090812",
+          "score": 0.0725
+        },
+        {
+          "code": "090822",
+          "score": 0.0715
+        },
+        {
+          "code": "090832",
+          "score": 0.0705
+        },
+        {
+          "code": "090811",
+          "score": 0.0563
+        },
+        {
+          "code": "090821",
+          "score": 0.0556
+        },
+        {
+          "code": "090831",
+          "score": 0.0548
+        },
+        {
+          "code": "091020",
+          "score": 0.0541
+        },
+        {
+          "code": "091030",
+          "score": 0.0533
+        },
+        {
+          "code": "854800",
+          "score": 0.0458
+        },
+        {
+          "code": "640610",
+          "score": 0.0439
+        },
+        {
+          "code": "852910",
+          "score": 0.043
+        },
+        {
+          "code": "850300",
+          "score": 0.0424
+        },
+        {
+          "code": "852210",
+          "score": 0.0418
+        },
+        {
+          "code": "853890",
+          "score": 0.0412
+        },
+        {
+          "code": "852290",
+          "score": 0.0405
+        },
+        {
+          "code": "853810",
+          "score": 0.0394
+        },
+        {
+          "code": "850870",
+          "score": 0.0377
+        },
+        {
+          "code": "380862",
+          "score": 0.0301
+        }
+      ],
+      "suggestions": [
+        {
+          "code": "090230",
+          "reasoning": "Oolong is partly fermented tea; heading 0902 subheading 'black (fermented) and partly fermented tea, in immediate packings not exceeding 3kg' covers a 250g vacuum pack.",
+          "confidence": 0.93
+        }
+      ],
+      "missingInfo": null,
+      "error": null,
+      "chosenCode": null,
+      "decisionNote": null,
+      "decidedAt": null,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "hs-v1",
+      "inputTokens": 4476,
+      "outputTokens": 333,
+      "latencyMs": 5810,
+      "costUsd": 0.012282,
+      "createdAt": "2026-12-08T09:39:53.817Z"
+    },
+    {
+      "id": "cmxeid0ex0002mtxklzgoi43n",
+      "documentId": "cmxe9m8450002j8xkiexr036f",
+      "lineIndex": 2,
+      "lineDescription": "Lotus-scented green tea gift box, 200g",
+      "printedCode": "090210",
+      "status": "SUGGESTED",
+      "queries": {
+        "queries": [
+          "Lotus-scented green tea gift box, 200g",
+          "green tea flavoured scented, not fermented, immediate packings of content not exceeding 3 kg",
+          "green tea (not fermented) in immediate packings",
+          "tea, whether or not flavoured",
+          "green tea scented with lotus flowers"
+        ],
+        "guardrailNotes": [],
+        "likelyChapters": [
+          "09"
+        ]
+      },
+      "candidates": [
+        {
+          "code": "090230",
+          "score": 0.1599
+        },
+        {
+          "code": "090240",
+          "score": 0.1573
+        },
+        {
+          "code": "090210",
+          "score": 0.1559
+        },
+        {
+          "code": "090220",
+          "score": 0.1535
+        },
+        {
+          "code": "090300",
+          "score": 0.0865
+        },
+        {
+          "code": "090520",
+          "score": 0.0853
+        },
+        {
+          "code": "090510",
+          "score": 0.0841
+        },
+        {
+          "code": "090812",
+          "score": 0.0719
+        },
+        {
+          "code": "090822",
+          "score": 0.0709
+        },
+        {
+          "code": "090832",
+          "score": 0.0699
+        },
+        {
+          "code": "210120",
+          "score": 0.0695
+        },
+        {
+          "code": "090811",
+          "score": 0.0558
+        },
+        {
+          "code": "090821",
+          "score": 0.055
+        },
+        {
+          "code": "441510",
+          "score": 0.042
+        },
+        {
+          "code": "090831",
+          "score": 0.0411
+        },
+        {
+          "code": "091020",
+          "score": 0.0405
+        },
+        {
+          "code": "091030",
+          "score": 0.04
+        },
+        {
+          "code": "380862",
+          "score": 0.0303
+        },
+        {
+          "code": "380869",
+          "score": 0.0303
+        },
+        {
+          "code": "090620",
+          "score": 0.0284
+        },
+        {
+          "code": "090619",
+          "score": 0.028
+        },
+        {
+          "code": "090611",
+          "score": 0.0274
+        },
+        {
+          "code": "071120",
+          "score": 0.0265
+        },
+        {
+          "code": "071140",
+          "score": 0.0262
+        },
+        {
+          "code": "961610",
+          "score": 0.026
+        }
+      ],
+      "suggestions": [
+        {
+          "code": "090210",
+          "reasoning": "Lotus-scented green tea is green (unfermented) tea of heading 0902, flavoured with lotus (heading 0902 covers flavoured tea). The 200g pack is under 3kg, so it falls under the immediate packings not exceeding 3kg.",
+          "confidence": 0.88
+        }
+      ],
+      "missingInfo": "Confirm the tea is scented by natural lotus flowers or flavouring and not an infusion or herbal blend. Confirm the gift box has no other significant non-tea items, since those could affect the classification.\"",
+      "error": null,
+      "chosenCode": null,
+      "decisionNote": null,
+      "decidedAt": null,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "hs-v1",
+      "inputTokens": 3802,
+      "outputTokens": 407,
+      "latencyMs": 5834,
+      "costUsd": 0.011674,
+      "createdAt": "2026-12-08T09:39:53.817Z"
+    }
+  ],
+  "validationRuns": [
+    {
+      "id": "cmxe9mvfw0006j8xkhf3k7ho9",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "rulesVersion": "rules-v1",
+      "errorCount": 0,
+      "warningCount": 3,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T05:35:37.388Z"
+    },
+    {
+      "id": "cmxe9mvql000bj8xkfdc1uytn",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "rulesVersion": "rules-v1",
+      "errorCount": 0,
+      "warningCount": 2,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T05:35:37.773Z"
+    },
+    {
+      "id": "cmxe9mw2n000fj8xk5uihsvh6",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "rulesVersion": "rules-v1",
+      "errorCount": 2,
+      "warningCount": 1,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T05:35:38.207Z"
+    },
+    {
+      "id": "cmxe9mxvm000kj8xkc4q3f0j7",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "rulesVersion": "rules-v1",
+      "errorCount": 3,
+      "warningCount": 0,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T05:35:40.546Z"
+    },
+    {
+      "id": "cmxeid0g70003mtxk81iqy784",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "rulesVersion": "rules-v3",
+      "errorCount": 3,
+      "warningCount": 0,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T09:39:53.863Z"
+    },
+    {
+      "id": "cmxeifk0q0008mtxktp8vgrj6",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "rulesVersion": "rules-v3",
+      "errorCount": 0,
+      "warningCount": 3,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T09:41:52.538Z"
+    },
+    {
+      "id": "cmxeifkvd000dmtxko2byh9d8",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "rulesVersion": "rules-v3",
+      "errorCount": 0,
+      "warningCount": 3,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T09:41:53.641Z"
+    },
+    {
+      "id": "cmxeiflhi000imtxkxwnhb8kl",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "rulesVersion": "rules-v3",
+      "errorCount": 0,
+      "warningCount": 2,
+      "infoCount": 0,
+      "createdAt": "2026-12-08T09:41:54.438Z"
+    },
+    {
+      "id": "cmxeiflz1000mmtxk9enfhzgr",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "rulesVersion": "rules-v3",
+      "errorCount": 3,
+      "warningCount": 1,
+      "infoCount": 1,
+      "createdAt": "2026-12-08T09:41:55.069Z"
+    },
+    {
+      "id": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "rulesVersion": "rules-v3",
+      "errorCount": 7,
+      "warningCount": 2,
+      "infoCount": 1,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "rulesVersion": "rules-v3",
+      "errorCount": 11,
+      "warningCount": 3,
+      "infoCount": 1,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "cmxe9mvfy0007j8xkkinb6f1p",
+      "validationRunId": "cmxe9mvfw0006j8xkhf3k7ho9",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Bill of lading missing",
+      "message": "No extracted bill of lading for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "10d17c4f567d7a14",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:37.388Z"
+    },
+    {
+      "id": "cmxe9mvg00008j8xk9filnwtn",
+      "validationRunId": "cmxe9mvfw0006j8xkhf3k7ho9",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Packing list missing",
+      "message": "No extracted packing list for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "cb56ad9a96b793ee",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:37.388Z"
+    },
+    {
+      "id": "cmxe9mvg10009j8xk5ymcttxx",
+      "validationRunId": "cmxe9mvfw0006j8xkhf3k7ho9",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Commercial invoice missing",
+      "message": "No extracted commercial invoice for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "aec1fd47272776ca",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:37.388Z"
+    },
+    {
+      "id": "cmxe9mvqm000cj8xki6flqahw",
+      "validationRunId": "cmxe9mvql000bj8xkfdc1uytn",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Bill of lading missing",
+      "message": "No extracted bill of lading for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "10d17c4f567d7a14",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:37.773Z"
+    },
+    {
+      "id": "cmxe9mvqo000dj8xkkxd3gii0",
+      "validationRunId": "cmxe9mvql000bj8xkfdc1uytn",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Commercial invoice missing",
+      "message": "No extracted commercial invoice for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "aec1fd47272776ca",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:37.773Z"
+    },
+    {
+      "id": "cmxe9mw2q000gj8xkl5cqvn2o",
+      "validationRunId": "cmxe9mw2n000fj8xk5uihsvh6",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Bill of lading missing",
+      "message": "No extracted bill of lading for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "10d17c4f567d7a14",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:38.207Z"
+    },
+    {
+      "id": "cmxe9mw2r000hj8xkovh2i5c2",
+      "validationRunId": "cmxe9mw2n000fj8xk5uihsvh6",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "PO_PRICE",
+      "severity": "ERROR",
+      "title": "Price differs from PO for \"Thai Nguyen green tea, loose leaf, 500g bag\"",
+      "message": "Invoiced at 5.1, ordered at 4.8 (+6.2%).",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[0].unitPrice",
+          "value": 5.1
+        },
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "lineItems[0].unitPrice",
+          "value": 4.8
+        }
+      ],
+      "fingerprint": "6359dddb0e678c54",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:38.207Z"
+    },
+    {
+      "id": "cmxe9mw2t000ij8xku12qxr98",
+      "validationRunId": "cmxe9mw2n000fj8xk5uihsvh6",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "INV_PL_QTY",
+      "severity": "ERROR",
+      "title": "Quantity differs for \"Oolong tea, vacuum packed, 250g\"",
+      "message": "Invoice says 800 PCS, packing list says 780 PCS.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[1].quantity",
+          "value": 800
+        },
+        {
+          "doc": "PACKING_LIST",
+          "path": "items[1].quantity",
+          "value": 780
+        }
+      ],
+      "fingerprint": "5cba0f328617ca10",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T05:35:38.207Z"
+    },
+    {
+      "id": "cmxe9mxvo000lj8xk5tzsa0nl",
+      "validationRunId": "cmxe9mxvm000kj8xkc4q3f0j7",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "PO_PRICE",
+      "severity": "ERROR",
+      "title": "Price differs from PO for \"Thai Nguyen green tea, loose leaf, 500g bag\"",
+      "message": "Invoiced at 5.1, ordered at 4.8 (+6.2%).",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[0].unitPrice",
+          "value": 5.1
+        },
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "lineItems[0].unitPrice",
+          "value": 4.8
+        }
+      ],
+      "fingerprint": "6359dddb0e678c54",
+      "status": "CONFIRMED",
+      "resolutionNote": null,
+      "resolvedAt": "2026-12-08T05:36:19.432Z",
+      "createdAt": "2026-12-08T05:35:40.546Z"
+    },
+    {
+      "id": "cmxe9mxvr000nj8xkesen9es1",
+      "validationRunId": "cmxe9mxvm000kj8xkc4q3f0j7",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "INV_PL_QTY",
+      "severity": "ERROR",
+      "title": "Quantity differs for \"Oolong tea, vacuum packed, 250g\"",
+      "message": "Invoice says 800 PCS, packing list says 780 PCS.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[1].quantity",
+          "value": 800
+        },
+        {
+          "doc": "PACKING_LIST",
+          "path": "items[1].quantity",
+          "value": 780
+        }
+      ],
+      "fingerprint": "5cba0f328617ca10",
+      "status": "DISMISSED",
+      "resolutionNote": null,
+      "resolvedAt": "2026-12-08T05:36:20.416Z",
+      "createdAt": "2026-12-08T05:35:40.546Z"
+    },
+    {
+      "id": "cmxe9mxvq000mj8xk43kaj3hp",
+      "validationRunId": "cmxe9mxvm000kj8xkc4q3f0j7",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "PL_BL_WEIGHT",
+      "severity": "ERROR",
+      "title": "Gross weight differs from bill of lading",
+      "message": "Packing list: 1,006.5 kg. Bill of lading: 1,106.5 kg (difference 100 kg).",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "totalGrossWeight",
+          "value": {
+            "unit": "KG",
+            "value": 1006.5
+          }
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "grossWeight",
+          "value": {
+            "unit": "KG",
+            "value": 1106.5
+          }
+        }
+      ],
+      "fingerprint": "f4644e59a6fba50e",
+      "status": "DISMISSED",
+      "resolutionNote": null,
+      "resolvedAt": "2026-12-08T05:36:21.120Z",
+      "createdAt": "2026-12-08T05:35:40.546Z"
+    },
+    {
+      "id": "cmxeid0ga0004mtxkb66r5uxo",
+      "validationRunId": "cmxeid0g70003mtxk81iqy784",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "PO_PRICE",
+      "severity": "ERROR",
+      "title": "Price differs from PO for \"Thai Nguyen green tea, loose leaf, 500g bag\"",
+      "message": "Invoiced at 5.1, ordered at 4.8 (+6.2%).",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[0].unitPrice",
+          "value": 5.1
+        },
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "lineItems[0].unitPrice",
+          "value": 4.8
+        }
+      ],
+      "fingerprint": "6359dddb0e678c54",
+      "status": "CONFIRMED",
+      "resolutionNote": null,
+      "resolvedAt": "2026-12-08T05:36:19.432Z",
+      "createdAt": "2026-12-08T09:39:53.863Z"
+    },
+    {
+      "id": "cmxeid0gd0005mtxkhnkpcb1a",
+      "validationRunId": "cmxeid0g70003mtxk81iqy784",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "PL_BL_WEIGHT",
+      "severity": "ERROR",
+      "title": "Gross weight differs from bill of lading",
+      "message": "Packing list: 1,006.5 kg. Bill of lading: 1,106.5 kg (difference 100 kg).",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "totalGrossWeight",
+          "value": {
+            "unit": "KG",
+            "value": 1006.5
+          }
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "grossWeight",
+          "value": {
+            "unit": "KG",
+            "value": 1106.5
+          }
+        }
+      ],
+      "fingerprint": "f4644e59a6fba50e",
+      "status": "DISMISSED",
+      "resolutionNote": null,
+      "resolvedAt": "2026-12-08T05:36:21.120Z",
+      "createdAt": "2026-12-08T09:39:53.863Z"
+    },
+    {
+      "id": "cmxeid0ge0006mtxkrk9r0uud",
+      "validationRunId": "cmxeid0g70003mtxk81iqy784",
+      "shipmentId": "cmxe9l1g50000j8xkqu2dvds5",
+      "code": "INV_PL_QTY",
+      "severity": "ERROR",
+      "title": "Quantity differs for \"Oolong tea, vacuum packed, 250g\"",
+      "message": "Invoice says 800 PCS, packing list says 780 PCS.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[1].quantity",
+          "value": 800
+        },
+        {
+          "doc": "PACKING_LIST",
+          "path": "items[1].quantity",
+          "value": 780
+        }
+      ],
+      "fingerprint": "5cba0f328617ca10",
+      "status": "DISMISSED",
+      "resolutionNote": null,
+      "resolvedAt": "2026-12-08T05:36:20.416Z",
+      "createdAt": "2026-12-08T09:39:53.863Z"
+    },
+    {
+      "id": "cmxeifk0s0009mtxkg0oj8q3q",
+      "validationRunId": "cmxeifk0q0008mtxktp8vgrj6",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Bill of lading missing",
+      "message": "No extracted bill of lading for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "10d17c4f567d7a14",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:52.538Z"
+    },
+    {
+      "id": "cmxeifk0t000amtxkmcatlrqf",
+      "validationRunId": "cmxeifk0q0008mtxktp8vgrj6",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Packing list missing",
+      "message": "No extracted packing list for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "cb56ad9a96b793ee",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:52.538Z"
+    },
+    {
+      "id": "cmxeifk0v000bmtxkpo29ukqj",
+      "validationRunId": "cmxeifk0q0008mtxktp8vgrj6",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Commercial invoice missing",
+      "message": "No extracted commercial invoice for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "aec1fd47272776ca",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:52.538Z"
+    },
+    {
+      "id": "cmxeifkvf000emtxkpg6ermf6",
+      "validationRunId": "cmxeifkvd000dmtxko2byh9d8",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "GUARDRAIL_CONTAINER_CHECK_DIGIT",
+      "severity": "WARNING",
+      "title": "Bill of lading: container check digit",
+      "message": "\"PRCU7731045\" fails the ISO 6346 check digit: probably misread. Compare with the document.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "containerNumbers[0]",
+          "value": "CONTAINER_CHECK_DIGIT"
+        }
+      ],
+      "fingerprint": "bfd5b72996da356c",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:53.641Z"
+    },
+    {
+      "id": "cmxeifkvh000fmtxkhdjieyhp",
+      "validationRunId": "cmxeifkvd000dmtxko2byh9d8",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Packing list missing",
+      "message": "No extracted packing list for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "cb56ad9a96b793ee",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:53.641Z"
+    },
+    {
+      "id": "cmxeifkvi000gmtxkxhq4gz14",
+      "validationRunId": "cmxeifkvd000dmtxko2byh9d8",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Commercial invoice missing",
+      "message": "No extracted commercial invoice for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "aec1fd47272776ca",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:53.641Z"
+    },
+    {
+      "id": "cmxeiflhj000jmtxk4gje2y0u",
+      "validationRunId": "cmxeiflhi000imtxkxwnhb8kl",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "GUARDRAIL_CONTAINER_CHECK_DIGIT",
+      "severity": "WARNING",
+      "title": "Bill of lading: container check digit",
+      "message": "\"PRCU7731045\" fails the ISO 6346 check digit: probably misread. Compare with the document.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "containerNumbers[0]",
+          "value": "CONTAINER_CHECK_DIGIT"
+        }
+      ],
+      "fingerprint": "bfd5b72996da356c",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:54.438Z"
+    },
+    {
+      "id": "cmxeiflhl000kmtxkgm9xmyle",
+      "validationRunId": "cmxeiflhi000imtxkxwnhb8kl",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Commercial invoice missing",
+      "message": "No extracted commercial invoice for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "aec1fd47272776ca",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:54.438Z"
+    },
+    {
+      "id": "cmxeiflz3000nmtxk0d0rn26o",
+      "validationRunId": "cmxeiflz1000mmtxk9enfhzgr",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "HS_NOT_CHECKED",
+      "severity": "INFO",
+      "title": "HS codes not checked yet",
+      "message": "Run \"Suggest HS codes\" on the invoice to check its tariff classification.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems",
+          "value": null
+        }
+      ],
+      "fingerprint": "6e9c863bfa585b89",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:55.069Z"
+    },
+    {
+      "id": "cmxeiflz4000omtxk5evfarlw",
+      "validationRunId": "cmxeiflz1000mmtxk9enfhzgr",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "GUARDRAIL_CONTAINER_CHECK_DIGIT",
+      "severity": "WARNING",
+      "title": "Bill of lading: container check digit",
+      "message": "\"PRCU7731045\" fails the ISO 6346 check digit: probably misread. Compare with the document.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "containerNumbers[0]",
+          "value": "CONTAINER_CHECK_DIGIT"
+        }
+      ],
+      "fingerprint": "bfd5b72996da356c",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:55.069Z"
+    },
+    {
+      "id": "cmxeiflz6000pmtxkpxajakx3",
+      "validationRunId": "cmxeiflz1000mmtxk9enfhzgr",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"Bluetooth speaker BS-05, black\" doesn't match anything on PO MGN-4471.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[4].description",
+          "value": "Bluetooth speaker BS-05, black"
+        }
+      ],
+      "fingerprint": "2d73afe23225a5f4",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:55.069Z"
+    },
+    {
+      "id": "cmxeiflz8000qmtxkwa9zhlwt",
+      "validationRunId": "cmxeiflz1000mmtxk9enfhzgr",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "PARTY_CONSIGNEE",
+      "severity": "ERROR",
+      "title": "Consignee differs between commercial invoice and bill of lading",
+      "message": "Commercial invoice: \"Marina Gadgets Nigeria Ltd\". Bill of lading: \"Harbour Point Imports Ltd\".",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "buyer.name",
+          "value": "Marina Gadgets Nigeria Ltd"
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "consignee.name",
+          "value": "Harbour Point Imports Ltd"
+        }
+      ],
+      "fingerprint": "7b5561d7cc64d535",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:55.069Z"
+    },
+    {
+      "id": "cmxeiflz9000rmtxklterwchy",
+      "validationRunId": "cmxeiflz1000mmtxk9enfhzgr",
+      "shipmentId": "cmxeied5w00008gxktos52439",
+      "code": "INV_TOTAL",
+      "severity": "ERROR",
+      "title": "Invoice total doesn't add up",
+      "message": "Subtotal 30,530 + freight 0 + insurance 0 = 30,530, but the total is 31,530.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "total",
+          "value": 31530
+        },
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "freight",
+          "value": null
+        },
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "insurance",
+          "value": null
+        }
+      ],
+      "fingerprint": "eddd54aa90201eae",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:41:55.069Z"
+    },
+    {
+      "id": "cmxeihc40000umtxkmaoxf4fp",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "HS_NOT_CHECKED",
+      "severity": "INFO",
+      "title": "HS codes not checked yet",
+      "message": "Run \"Suggest HS codes\" on the invoice to check its tariff classification.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems",
+          "value": null
+        }
+      ],
+      "fingerprint": "6e9c863bfa585b89",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc41000vmtxkfk4uoe3p",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_INCOTERM",
+      "severity": "WARNING",
+      "title": "Incoterm differs from PO",
+      "message": "Invoice: FOB. PO: CIF. This changes who pays freight and insurance.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "incoterm",
+          "value": "FOB"
+        },
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "incoterm",
+          "value": "CIF"
+        }
+      ],
+      "fingerprint": "45be42abb0729159",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc43000wmtxkot3r4jqs",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "DOC_MISSING",
+      "severity": "WARNING",
+      "title": "Bill of lading missing",
+      "message": "No extracted bill of lading for this shipment, so checks that need it were skipped.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "",
+          "value": null
+        }
+      ],
+      "fingerprint": "10d17c4f567d7a14",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc44000xmtxkcwww62nw",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"USB-C to USB-C cable 1m\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[3].description",
+          "value": "USB-C to USB-C cable 1m"
+        }
+      ],
+      "fingerprint": "772a1e93c1365173",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc45000ymtxkmdvojars",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"Wireless earbuds TWS-210 with charging case\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[2].description",
+          "value": "Wireless earbuds TWS-210 with charging case"
+        }
+      ],
+      "fingerprint": "3525f323107dec00",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc46000zmtxky9aowvrh",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"Power bank 10000mAh, Li-ion\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[1].description",
+          "value": "Power bank 10000mAh, Li-ion"
+        }
+      ],
+      "fingerprint": "dd9abc27beba48b5",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc470010mtxkwxmc8tfd",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"USB-C fast charger 20W, white\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[0].description",
+          "value": "USB-C fast charger 20W, white"
+        }
+      ],
+      "fingerprint": "40d87e4f614e24f0",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc480011mtxk6gjypby3",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_BUYER",
+      "severity": "ERROR",
+      "title": "Buyer differs between purchase order and commercial invoice",
+      "message": "Purchase order: \"Ibom Fresh Trading Ltd\". Commercial invoice: \"Marina Gadgets Nigeria Ltd\".",
+      "refs": [
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "buyer.name",
+          "value": "Ibom Fresh Trading Ltd"
+        },
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "buyer.name",
+          "value": "Marina Gadgets Nigeria Ltd"
+        }
+      ],
+      "fingerprint": "c0f927f580ee7c0f",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc4a0012mtxkv5tbygb5",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_SELLER",
+      "severity": "ERROR",
+      "title": "Supplier differs between purchase order and commercial invoice",
+      "message": "Purchase order: \"Thai Nguyen Highland Tea JSC\". Commercial invoice: \"Shenzhen Brightvolt Electronics Co., Ltd.\".",
+      "refs": [
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "seller.name",
+          "value": "Thai Nguyen Highland Tea JSC"
+        },
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "seller.name",
+          "value": "Shenzhen Brightvolt Electronics Co., Ltd."
+        }
+      ],
+      "fingerprint": "89551997b2cd3ab5",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc4b0013mtxkosofogoh",
+      "validationRunId": "cmxeihc3y000tmtxktpwyufwf",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_REF",
+      "severity": "ERROR",
+      "title": "Invoice references a different PO",
+      "message": "Invoice references PO \"MGN-4471\", but this shipment's PO is \"IFT-PO-0093\".",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "poNumber",
+          "value": "MGN-4471"
+        },
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "poNumber",
+          "value": "IFT-PO-0093"
+        }
+      ],
+      "fingerprint": "adb666e46ff94305",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.598Z"
+    },
+    {
+      "id": "cmxeihc7h0016mtxkz27ia4ga",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "HS_NOT_CHECKED",
+      "severity": "INFO",
+      "title": "HS codes not checked yet",
+      "message": "Run \"Suggest HS codes\" on the invoice to check its tariff classification.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems",
+          "value": null
+        }
+      ],
+      "fingerprint": "6e9c863bfa585b89",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7i0017mtxk4tze8l38",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "GUARDRAIL_CONTAINER_CHECK_DIGIT",
+      "severity": "WARNING",
+      "title": "Bill of lading: container check digit",
+      "message": "\"BLSU4417203\" fails the ISO 6346 check digit: probably misread. Compare with the document.",
+      "refs": [
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "containerNumbers[0]",
+          "value": "CONTAINER_CHECK_DIGIT"
+        }
+      ],
+      "fingerprint": "bfd5b72996da356c",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7k0018mtxk6iss87h4",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_INCOTERM",
+      "severity": "WARNING",
+      "title": "Incoterm differs from PO",
+      "message": "Invoice: FOB. PO: CIF. This changes who pays freight and insurance.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "incoterm",
+          "value": "FOB"
+        },
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "incoterm",
+          "value": "CIF"
+        }
+      ],
+      "fingerprint": "45be42abb0729159",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7l0019mtxk11ogh95z",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PL_BL_VOLUME",
+      "severity": "WARNING",
+      "title": "Volume differs from bill of lading",
+      "message": "Packing list: 9.4 CBM. Bill of lading: 6.8 CBM.",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "totalVolumeCbm",
+          "value": 9.4
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "volumeCbm",
+          "value": 6.8
+        }
+      ],
+      "fingerprint": "d2338654a3f87ac5",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7n001amtxkoc3zgu7f",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"USB-C to USB-C cable 1m\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[3].description",
+          "value": "USB-C to USB-C cable 1m"
+        }
+      ],
+      "fingerprint": "772a1e93c1365173",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7o001bmtxkz6cimaoc",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"Wireless earbuds TWS-210 with charging case\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[2].description",
+          "value": "Wireless earbuds TWS-210 with charging case"
+        }
+      ],
+      "fingerprint": "3525f323107dec00",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7q001cmtxkfzkrgr3w",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"Power bank 10000mAh, Li-ion\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[1].description",
+          "value": "Power bank 10000mAh, Li-ion"
+        }
+      ],
+      "fingerprint": "dd9abc27beba48b5",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7r001dmtxk6qthqn1i",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_LINE_NOT_ORDERED",
+      "severity": "ERROR",
+      "title": "Invoiced item not on the PO",
+      "message": "\"USB-C fast charger 20W, white\" doesn't match anything on PO IFT-PO-0093.",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "lineItems[0].description",
+          "value": "USB-C fast charger 20W, white"
+        }
+      ],
+      "fingerprint": "40d87e4f614e24f0",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7s001emtxk4kljz896",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_BUYER",
+      "severity": "ERROR",
+      "title": "Buyer differs between purchase order and commercial invoice",
+      "message": "Purchase order: \"Ibom Fresh Trading Ltd\". Commercial invoice: \"Marina Gadgets Nigeria Ltd\".",
+      "refs": [
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "buyer.name",
+          "value": "Ibom Fresh Trading Ltd"
+        },
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "buyer.name",
+          "value": "Marina Gadgets Nigeria Ltd"
+        }
+      ],
+      "fingerprint": "c0f927f580ee7c0f",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7t001fmtxkaez2g4ee",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_SELLER",
+      "severity": "ERROR",
+      "title": "Supplier differs between purchase order and commercial invoice",
+      "message": "Purchase order: \"Thai Nguyen Highland Tea JSC\". Commercial invoice: \"Shenzhen Brightvolt Electronics Co., Ltd.\".",
+      "refs": [
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "seller.name",
+          "value": "Thai Nguyen Highland Tea JSC"
+        },
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "seller.name",
+          "value": "Shenzhen Brightvolt Electronics Co., Ltd."
+        }
+      ],
+      "fingerprint": "89551997b2cd3ab5",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7u001gmtxkawe9rm2x",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PO_REF",
+      "severity": "ERROR",
+      "title": "Invoice references a different PO",
+      "message": "Invoice references PO \"MGN-4471\", but this shipment's PO is \"IFT-PO-0093\".",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "poNumber",
+          "value": "MGN-4471"
+        },
+        {
+          "doc": "PURCHASE_ORDER",
+          "path": "poNumber",
+          "value": "IFT-PO-0093"
+        }
+      ],
+      "fingerprint": "adb666e46ff94305",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7v001hmtxksbx2imvo",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PL_BL_WEIGHT",
+      "severity": "ERROR",
+      "title": "Gross weight differs from bill of lading",
+      "message": "Packing list: 1,112.5 kg. Bill of lading: 1,006.5 kg (difference 106 kg).",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "totalGrossWeight",
+          "value": {
+            "unit": "KG",
+            "value": 1112.5
+          }
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "grossWeight",
+          "value": {
+            "unit": "KG",
+            "value": 1006.5
+          }
+        }
+      ],
+      "fingerprint": "4479fa6a9abaee24",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7w001imtxkczi8y7hf",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PL_BL_PACKAGES",
+      "severity": "ERROR",
+      "title": "Package count differs from bill of lading",
+      "message": "Packing list: 145 packages. Bill of lading: 125 CARTONS.",
+      "refs": [
+        {
+          "doc": "PACKING_LIST",
+          "path": "totalPackages",
+          "value": 145
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "packages",
+          "value": 125
+        }
+      ],
+      "fingerprint": "628c71a2e926fede",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7x001jmtxkygxs6o45",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PARTY_CONSIGNEE",
+      "severity": "ERROR",
+      "title": "Consignee differs between commercial invoice and bill of lading",
+      "message": "Commercial invoice: \"Marina Gadgets Nigeria Ltd\". Bill of lading: \"Ibom Fresh Trading Ltd\".",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "buyer.name",
+          "value": "Marina Gadgets Nigeria Ltd"
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "consignee.name",
+          "value": "Ibom Fresh Trading Ltd"
+        }
+      ],
+      "fingerprint": "03bc44e86f451b82",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    },
+    {
+      "id": "cmxeihc7y001kmtxktvzqio5e",
+      "validationRunId": "cmxeihc7f0015mtxkwwxs5ubz",
+      "shipmentId": "cmxcubayp000564xk7w0bs5ih",
+      "code": "PARTY_SHIPPER",
+      "severity": "ERROR",
+      "title": "Shipper differs between commercial invoice and bill of lading",
+      "message": "Commercial invoice: \"Shenzhen Brightvolt Electronics Co., Ltd.\". Bill of lading: \"Thai Nguyen Highland Tea JSC\".",
+      "refs": [
+        {
+          "doc": "COMMERCIAL_INVOICE",
+          "path": "seller.name",
+          "value": "Shenzhen Brightvolt Electronics Co., Ltd."
+        },
+        {
+          "doc": "BILL_OF_LADING",
+          "path": "shipper.name",
+          "value": "Thai Nguyen Highland Tea JSC"
+        }
+      ],
+      "fingerprint": "3f40c70fc1c7ed49",
+      "status": "OPEN",
+      "resolutionNote": null,
+      "resolvedAt": null,
+      "createdAt": "2026-12-08T09:43:15.723Z"
+    }
+  ],
+  "evalRuns": [
+    {
+      "id": "cmxeat7ih0000jlxk110jx3x7",
+      "kind": "EXTRACTION",
+      "dataset": "bol-bench",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "rulesVersion": null,
+      "source": "saved:out/bol-bench",
+      "n": 25,
+      "metrics": {
+        "fields": 350,
+        "planted": null,
+        "wrongRate": 0.022857142857142857,
+        "failedDocs": 0,
+        "missedRate": 0.022857142857142857,
+        "p50LatencyMs": 6793,
+        "p95LatencyMs": 11624,
+        "costPerDocUsd": 0.01995696,
+        "fieldAccuracy": 0.9542857142857143,
+        "plantedRecall": null,
+        "perfectDocRate": 0.56,
+        "hallucinationRate": 0,
+        "plantedFalseAlarms": null
+      },
+      "slices": [
+        {
+          "docs": 25,
+          "value": "BILL_OF_LADING",
+          "fields": 350,
+          "accuracy": 0.9542857142857143,
+          "dimension": "docType",
+          "hallucinated": 0
+        },
+        {
+          "docs": 5,
+          "value": "ocean-classic",
+          "fields": 70,
+          "accuracy": 1,
+          "dimension": "template",
+          "hallucinated": 0
+        },
+        {
+          "docs": 3,
+          "value": "ocean-modern",
+          "fields": 42,
+          "accuracy": 1,
+          "dimension": "template",
+          "hallucinated": 0
+        },
+        {
+          "docs": 5,
+          "value": "vics-straight",
+          "fields": 70,
+          "accuracy": 0.9428571428571428,
+          "dimension": "template",
+          "hallucinated": 0
+        },
+        {
+          "docs": 4,
+          "value": "ltl-freight",
+          "fields": 56,
+          "accuracy": 0.9285714285714286,
+          "dimension": "template",
+          "hallucinated": 0
+        },
+        {
+          "docs": 4,
+          "value": "hazmat",
+          "fields": 56,
+          "accuracy": 0.8928571428571429,
+          "dimension": "template",
+          "hallucinated": 0
+        },
+        {
+          "docs": 4,
+          "value": "house-nvocc",
+          "fields": 56,
+          "accuracy": 0.9642857142857143,
+          "dimension": "template",
+          "hallucinated": 0
+        },
+        {
+          "docs": 13,
+          "value": "digital",
+          "fields": 182,
+          "accuracy": 0.978021978021978,
+          "dimension": "condition",
+          "hallucinated": 0
+        },
+        {
+          "docs": 7,
+          "value": "scan",
+          "fields": 98,
+          "accuracy": 0.9693877551020408,
+          "dimension": "condition",
+          "hallucinated": 0
+        },
+        {
+          "docs": 5,
+          "value": "fax",
+          "fields": 70,
+          "accuracy": 0.8714285714285714,
+          "dimension": "condition",
+          "hallucinated": 0
+        }
+      ],
+      "fields": [
+        {
+          "field": "dateOfIssue",
+          "total": 25,
+          "wrong": 0,
+          "missed": 6,
+          "correct": 19,
+          "accuracy": 0.76,
+          "hallucinated": 0
+        },
+        {
+          "field": "carrier",
+          "total": 25,
+          "wrong": 4,
+          "missed": 0,
+          "correct": 21,
+          "accuracy": 0.84,
+          "hallucinated": 0
+        },
+        {
+          "field": "sealNumbers",
+          "total": 25,
+          "wrong": 2,
+          "missed": 2,
+          "correct": 21,
+          "accuracy": 0.84,
+          "hallucinated": 0
+        },
+        {
+          "field": "blNumber",
+          "total": 25,
+          "wrong": 1,
+          "missed": 0,
+          "correct": 24,
+          "accuracy": 0.96,
+          "hallucinated": 0
+        },
+        {
+          "field": "containerNumbers",
+          "total": 25,
+          "wrong": 1,
+          "missed": 0,
+          "correct": 24,
+          "accuracy": 0.96,
+          "hallucinated": 0
+        },
+        {
+          "field": "shipper.name",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "consignee.name",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "vesselName",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "voyageNumber",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "portOfLoading",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "portOfDischarge",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "freightTerms",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "packages",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "grossWeight",
+          "total": 25,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 25,
+          "accuracy": 1,
+          "hallucinated": 0
+        }
+      ],
+      "failures": [
+        {
+          "doc": "bol-009",
+          "got": null,
+          "path": "dateOfIssue",
+          "field": "dateOfIssue",
+          "outcome": "missed",
+          "expected": "2026-06-05"
+        },
+        {
+          "doc": "bol-010",
+          "got": null,
+          "path": "dateOfIssue",
+          "field": "dateOfIssue",
+          "outcome": "missed",
+          "expected": "2026-06-11"
+        },
+        {
+          "doc": "bol-011",
+          "got": null,
+          "path": "dateOfIssue",
+          "field": "dateOfIssue",
+          "outcome": "missed",
+          "expected": "2026-04-03"
+        },
+        {
+          "doc": "bol-013",
+          "got": null,
+          "path": "dateOfIssue",
+          "field": "dateOfIssue",
+          "outcome": "missed",
+          "expected": "2026-05-02"
+        },
+        {
+          "doc": "bol-015",
+          "got": "Summit Haul Logistics (SCAC SHLX)",
+          "path": "carrier",
+          "field": "carrier",
+          "outcome": "wrong",
+          "expected": "Summit Haul Logistics"
+        },
+        {
+          "doc": "bol-016",
+          "got": "Redline Freight Systems (SCAC RLFS)",
+          "path": "carrier",
+          "field": "carrier",
+          "outcome": "wrong",
+          "expected": "Redline Freight Systems"
+        },
+        {
+          "doc": "bol-017",
+          "got": "Ironbridge Trucking Co. (SCAC IBTC)",
+          "path": "carrier",
+          "field": "carrier",
+          "outcome": "wrong",
+          "expected": "Ironbridge Trucking Co."
+        },
+        {
+          "doc": "bol-022",
+          "got": [],
+          "path": "sealNumbers",
+          "field": "sealNumbers",
+          "outcome": "missed",
+          "expected": [
+            "HLS8736597"
+          ]
+        },
+        {
+          "doc": "bol-023",
+          "got": "RLFS-8726465",
+          "path": "blNumber",
+          "field": "blNumber",
+          "outcome": "wrong",
+          "expected": "RLFS-6726465"
+        },
+        {
+          "doc": "bol-023",
+          "got": [
+            "CH4282753"
+          ],
+          "path": "sealNumbers",
+          "field": "sealNumbers",
+          "outcome": "wrong",
+          "expected": [
+            "CN4282253"
+          ]
+        },
+        {
+          "doc": "bol-023",
+          "got": null,
+          "path": "dateOfIssue",
+          "field": "dateOfIssue",
+          "outcome": "missed",
+          "expected": "2026-02-19"
+        },
+        {
+          "doc": "bol-024",
+          "got": "Summit Haul Logistics (SCAC SHLX)",
+          "path": "carrier",
+          "field": "carrier",
+          "outcome": "wrong",
+          "expected": "Summit Haul Logistics"
+        },
+        {
+          "doc": "bol-024",
+          "got": [],
+          "path": "sealNumbers",
+          "field": "sealNumbers",
+          "outcome": "missed",
+          "expected": [
+            "CN439351"
+          ]
+        },
+        {
+          "doc": "bol-024",
+          "got": null,
+          "path": "dateOfIssue",
+          "field": "dateOfIssue",
+          "outcome": "missed",
+          "expected": "2026-05-03"
+        },
+        {
+          "doc": "bol-025",
+          "got": [
+            "GESU5859650",
+            "BWCU2207455",
+            "AGLU6024140"
+          ],
+          "path": "containerNumbers",
+          "field": "containerNumbers",
+          "outcome": "wrong",
+          "expected": [
+            "GESU5859550",
+            "BWCU2207455",
+            "AGLU6024140"
+          ]
+        },
+        {
+          "doc": "bol-025",
+          "got": [
+            "EU7497336",
+            "HLS4212265",
+            "HLS7770710"
+          ],
+          "path": "sealNumbers",
+          "field": "sealNumbers",
+          "outcome": "wrong",
+          "expected": [
+            "EU7497336",
+            "HLS4212263",
+            "HLS7770710"
+          ]
+        }
+      ],
+      "inputTokens": 99267,
+      "outputTokens": 30039,
+      "costUsd": 0.498924,
+      "durationMs": 4,
+      "gitCommit": "7277b7a-dirty",
+      "note": null,
+      "createdAt": "2026-12-08T06:08:32.585Z"
+    },
+    {
+      "id": "cmxeauxqq0000bixkle3pcjn9",
+      "kind": "EXTRACTION",
+      "dataset": "test-docs",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "extract-v2",
+      "rulesVersion": "rules-v2",
+      "source": "live",
+      "n": 16,
+      "metrics": {
+        "fields": 397,
+        "planted": {
+          "caught": 6,
+          "recall": 1,
+          "expected": 6,
+          "falseAlarms": 0,
+          "perShipment": [
+            {
+              "caught": [],
+              "missed": [],
+              "expected": [],
+              "shipment": "SC-TEA-01",
+              "falseAlarms": []
+            },
+            {
+              "caught": [],
+              "missed": [],
+              "expected": [],
+              "shipment": "SC-ELEC-01",
+              "falseAlarms": []
+            },
+            {
+              "caught": [
+                "INV_PL_QTY",
+                "PO_PRICE",
+                "PL_BL_WEIGHT"
+              ],
+              "missed": [],
+              "expected": [
+                "INV_PL_QTY",
+                "PO_PRICE",
+                "PL_BL_WEIGHT"
+              ],
+              "shipment": "SC-TEA-02",
+              "falseAlarms": []
+            },
+            {
+              "caught": [
+                "PO_LINE_NOT_ORDERED",
+                "INV_TOTAL",
+                "PARTY_CONSIGNEE"
+              ],
+              "missed": [],
+              "expected": [
+                "PO_LINE_NOT_ORDERED",
+                "INV_TOTAL",
+                "PARTY_CONSIGNEE"
+              ],
+              "shipment": "SC-ELEC-02",
+              "falseAlarms": []
+            }
+          ]
+        },
+        "wrongRate": 0,
+        "failedDocs": 0,
+        "missedRate": 0,
+        "p50LatencyMs": 5423,
+        "p95LatencyMs": 7914,
+        "costPerDocUsd": 0.017651,
+        "fieldAccuracy": 1,
+        "plantedRecall": 1,
+        "perfectDocRate": 1,
+        "hallucinationRate": 0,
+        "plantedFalseAlarms": 0
+      },
+      "slices": [
+        {
+          "docs": 4,
+          "value": "PURCHASE_ORDER",
+          "fields": 86,
+          "accuracy": 1,
+          "dimension": "docType",
+          "hallucinated": 0
+        },
+        {
+          "docs": 4,
+          "value": "COMMERCIAL_INVOICE",
+          "fields": 138,
+          "accuracy": 1,
+          "dimension": "docType",
+          "hallucinated": 0
+        },
+        {
+          "docs": 4,
+          "value": "PACKING_LIST",
+          "fields": 137,
+          "accuracy": 1,
+          "dimension": "docType",
+          "hallucinated": 0
+        },
+        {
+          "docs": 4,
+          "value": "BILL_OF_LADING",
+          "fields": 36,
+          "accuracy": 1,
+          "dimension": "docType",
+          "hallucinated": 0
+        }
+      ],
+      "fields": [
+        {
+          "field": "lineItems[].description",
+          "total": 29,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 29,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "lineItems[].quantity",
+          "total": 29,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 29,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "lineItems[].unit",
+          "total": 29,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 29,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "lineItems[].unitPrice",
+          "total": 29,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 29,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "lineItems[].amount",
+          "total": 29,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 29,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "lineItems[].hsCode",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "items[].description",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "items[].quantity",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "items[].unit",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "items[].packages",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "items[].packageType",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "items[].netWeight",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "items[].grossWeight",
+          "total": 15,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 15,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "poNumber",
+          "total": 8,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 8,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "currency",
+          "total": 8,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 8,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "incoterm",
+          "total": 8,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 8,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "total",
+          "total": 8,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 8,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "invoiceNumber",
+          "total": 8,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 8,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "shipper.name",
+          "total": 8,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 8,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "consignee.name",
+          "total": 8,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 8,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "invoiceDate",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "seller.name",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "buyer.name",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "countryOfOrigin",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "subtotal",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "freight",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "insurance",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "packingListNumber",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "totalPackages",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "totalNetWeight",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "totalGrossWeight",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "totalVolumeCbm",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "blNumber",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "packages",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "grossWeight",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "volumeCbm",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "freightTerms",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "portOfLoading",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        },
+        {
+          "field": "portOfDischarge",
+          "total": 4,
+          "wrong": 0,
+          "missed": 0,
+          "correct": 4,
+          "accuracy": 1,
+          "hallucinated": 0
+        }
+      ],
+      "failures": [],
+      "inputTokens": 61283,
+      "outputTokens": 15985,
+      "costUsd": 0.282416,
+      "durationMs": 31755,
+      "gitCommit": "3c943f0",
+      "note": null,
+      "createdAt": "2026-12-08T06:09:53.235Z"
+    },
+    {
+      "id": "cmxeijzex00008uxku6yf1nrt",
+      "kind": "HS",
+      "dataset": "hs-eval-starter.csv",
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "hs-v1",
+      "rulesVersion": null,
+      "source": "live",
+      "n": 20,
+      "metrics": {
+        "n": 20,
+        "file": "tariff/hs-eval-starter.csv",
+        "mode": "full",
+        "top1": 1,
+        "top3": 1,
+        "model": "claude-sonnet-5-5",
+        "expertRate": 0,
+        "headingTop1": 1,
+        "inputTokens": 104552,
+        "avgLatencyMs": 5731,
+        "outputTokens": 6891,
+        "promptVersion": "hs-v1",
+        "costPerLineUsd": 0.013900699999999998,
+        "retrievalRecall": 1,
+        "confidentAccuracy": 1
+      },
+      "slices": [
+        {
+          "docs": 4,
+          "value": "09",
+          "fields": 4,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 6,
+          "value": "85",
+          "fields": 6,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 2,
+          "value": "02",
+          "fields": 2,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "61",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "84",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "25",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "10",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "20",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "40",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "67",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        },
+        {
+          "docs": 1,
+          "value": "08",
+          "fields": 1,
+          "accuracy": 1,
+          "dimension": "chapter",
+          "hallucinated": 0
+        }
+      ],
+      "fields": [],
+      "failures": [],
+      "inputTokens": 104552,
+      "outputTokens": 6891,
+      "costUsd": 0.278014,
+      "durationMs": 114720,
+      "gitCommit": "c8df379-dirty",
+      "note": null,
+      "createdAt": "2026-12-08T09:45:19.113Z"
+    }
+  ]
+}
