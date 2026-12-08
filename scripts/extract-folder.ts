@@ -28,7 +28,7 @@ async function main() {
   const limit = limitIdx >= 0 ? Number(rest[limitIdx + 1]) : Infinity;
 
   if (!folder || !type || !isDocTypeKey(type)) {
-    console.error("Usage: npm run extract:folder -- <folder> <COMMERCIAL_INVOICE|PACKING_LIST|BILL_OF_LADING> [--limit N]");
+    console.error("Usage: npm run extract:folder -- <folder> <COMMERCIAL_INVOICE|PACKING_LIST|BILL_OF_LADING|PURCHASE_ORDER> [--limit N]");
     process.exit(1);
   }
 

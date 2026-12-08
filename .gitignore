@@ -3,6 +3,7 @@ node_modules
 .env
 uploads
 out
+data
 src/generated
 next-env.d.ts
 *.tsbuildinfo

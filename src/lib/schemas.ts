@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * Structured output schemas, one per document type.
  * Rule for the model: anything not printed on the document is null — never guessed.
- * Units are kept as printed (KG vs LB); normalising happens in code later (week 3),
+ * Units are kept as printed (KG vs LB); src/lib/validation/normalize.ts converts them,
  * because unit conversion is something code should do, not the LLM.
  */
 
@@ -115,21 +115,61 @@ export const BillOfLading = z.object({
   ...Common,
 });
 
-export type DocTypeKey = "COMMERCIAL_INVOICE" | "PACKING_LIST" | "BILL_OF_LADING";
+/** The buyer's purchase order: what was actually agreed. The invoice is checked against it. */
+export const PurchaseOrder = z.object({
+  poNumber: nullableString,
+  poDate: nullableString.describe("ISO date YYYY-MM-DD"),
+  buyer: Party,
+  seller: Party.describe("The supplier the PO is addressed to"),
+  currency: nullableString.describe("ISO 4217 code, e.g. USD, VND, NGN"),
+  incoterm: z
+    .enum(["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"])
+    .nullable(),
+  incotermPlace: nullableString,
+  lineItems: z.array(
+    z.object({
+      description: z.string(),
+      quantity: nullableNumber,
+      unit: nullableString,
+      unitPrice: nullableNumber,
+      amount: nullableNumber,
+    }),
+  ),
+  total: nullableNumber,
+  ...Common,
+});
+
+export type DocTypeKey = "COMMERCIAL_INVOICE" | "PACKING_LIST" | "BILL_OF_LADING" | "PURCHASE_ORDER";
 
 export const SCHEMAS = {
   COMMERCIAL_INVOICE: CommercialInvoice,
   PACKING_LIST: PackingList,
   BILL_OF_LADING: BillOfLading,
+  PURCHASE_ORDER: PurchaseOrder,
 } as const satisfies Record<DocTypeKey, z.ZodType>;
 
-export type ExtractionOutput<T extends DocTypeKey> = z.infer<(typeof SCHEMAS)[T]>;
+export type ExtractionOutput<T extends DocTypeKey> = Omit<z.infer<(typeof SCHEMAS)[T]>, "warnings">;
+export type InvoiceData = ExtractionOutput<"COMMERCIAL_INVOICE">;
+export type PackingListData = ExtractionOutput<"PACKING_LIST">;
+export type BillOfLadingData = ExtractionOutput<"BILL_OF_LADING">;
+export type PurchaseOrderData = ExtractionOutput<"PURCHASE_ORDER">;
+export type PartyData = z.infer<typeof Party>;
+export type WeightData = z.infer<typeof Weight>;
 
 export const DOC_TYPE_LABELS: Record<DocTypeKey, string> = {
   COMMERCIAL_INVOICE: "Commercial invoice",
   PACKING_LIST: "Packing list",
   BILL_OF_LADING: "Bill of lading",
+  PURCHASE_ORDER: "Purchase order",
 };
+
+/** Output schema without the model-only `warnings` field: used to validate human corrections. */
+export const CORRECTION_SCHEMAS = {
+  COMMERCIAL_INVOICE: CommercialInvoice.omit({ warnings: true }),
+  PACKING_LIST: PackingList.omit({ warnings: true }),
+  BILL_OF_LADING: BillOfLading.omit({ warnings: true }),
+  PURCHASE_ORDER: PurchaseOrder.omit({ warnings: true }),
+} as const satisfies Record<DocTypeKey, z.ZodType>;
 
 export function isDocTypeKey(v: string): v is DocTypeKey {
   return v in SCHEMAS;
