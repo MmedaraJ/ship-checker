@@ -82,3 +82,17 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .review-bar.status-CLEARED { border-color: #9fd3b6; }
 .review-bar.status-REJECTED { border-color: #f1a9a3; }
 .correction { width: 100%; margin-top: 12px; }
+
+/* ── weeks 5–6: HS codes ── */
+.hs-panel { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.hs-panel h3 { font-size: 15px; }
+.hs-suggestions { margin: 0; padding-left: 20px; }
+.hs-suggestions li { margin-bottom: 8px; }
+.hs-suggestions li.chosen strong { color: var(--ok); }
+.confidence { height: 4px; background: #eee; border-radius: 2px; margin: 4px 0; max-width: 240px; }
+.confidence span { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.badge.hs-ACCEPTED { color: var(--ok); }
+.badge.hs-OVERRIDDEN { color: #6941c6; }
+.badge.hs-NEEDS_EXPERT { color: var(--warn); }
+button.linkish { background: none; border: none; color: var(--accent); padding: 4px 0; font-size: 13px; }
+.hs-trace { font-size: 12px; margin-top: 2px; }

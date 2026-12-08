@@ -9,6 +9,8 @@ import { ExtractionView } from "@/components/ExtractionView";
 import { CorrectionEditor } from "@/components/CorrectionEditor";
 import { FindingsPanel, type FindingView } from "@/components/FindingsPanel";
 import { ReviewBar } from "@/components/ReviewBar";
+import { HsPanel, type HsLineView, type TariffInfo } from "@/components/HsPanel";
+import { currentHsSuggestions } from "@/lib/hs/current";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +34,54 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
   const signedOff = shipment.status === "CLEARED" || shipment.status === "REJECTED";
   const uploadedTypes = new Set(shipment.documents.map((d) => d.type));
   const missing = REQUIRED.filter((t) => !uploadedTypes.has(t));
+
+  // HS suggestions for each invoice, plus tariff text and duty for every code shown.
+  const hsByDoc = new Map<string, HsLineView[]>();
+  for (const d of shipment.documents.filter((x) => x.type === "COMMERCIAL_INVOICE")) {
+    const rows = await currentHsSuggestions(d.id);
+    hsByDoc.set(
+      d.id,
+      rows.map((r) => {
+        const q = (r.queries ?? {}) as { queries?: string[]; guardrailNotes?: string[] };
+        return {
+          id: r.id,
+          lineIndex: r.lineIndex,
+          lineDescription: r.lineDescription,
+          printedCode: r.printedCode,
+          status: r.status,
+          suggestions: r.suggestions as unknown as HsLineView["suggestions"],
+          queries: q.queries ?? [],
+          candidateCount: Array.isArray(r.candidates) ? r.candidates.length : 0,
+          guardrailNotes: q.guardrailNotes ?? [],
+          missingInfo: r.missingInfo,
+          error: r.error,
+          chosenCode: r.chosenCode,
+          decisionNote: r.decisionNote,
+        };
+      }),
+    );
+  }
+  const codes = [...hsByDoc.values()].flatMap((ls) =>
+    ls.flatMap((l) => [...l.suggestions.map((s) => s.code), l.chosenCode ?? "", (l.printedCode ?? "").slice(0, 6)]),
+  );
+  const tariffRows = codes.length
+    ? await db.tariffLine.findMany({ where: { code: { in: [...new Set(codes.filter(Boolean))] } } })
+    : [];
+  const tariff: TariffInfo = Object.fromEntries(
+    tariffRows.map((t) => [
+      t.code,
+      {
+        description: t.description,
+        duty:
+          t.dutyRateMin == null
+            ? null
+            : t.dutyRateMin === t.dutyRateMax
+              ? `${t.dutyRateMin}%`
+              : `${t.dutyRateMin}–${t.dutyRateMax}%`,
+      },
+    ]),
+  );
+  const tariffLoaded = (await db.tariffLine.count({ where: { level: 6 } })) > 0;
 
   return (
     <>
@@ -100,6 +150,15 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
                   inputTokens: latest.inputTokens,
                   outputTokens: latest.outputTokens,
                 }}
+              />
+            )}
+            {doc.type === "COMMERCIAL_INVOICE" && latestGood && (
+              <HsPanel
+                documentId={doc.id}
+                lines={hsByDoc.get(doc.id) ?? []}
+                tariff={tariff}
+                locked={signedOff}
+                tariffLoaded={tariffLoaded}
               />
             )}
           </div>

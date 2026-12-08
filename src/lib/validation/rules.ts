@@ -14,7 +14,92 @@ import { approxEqual, compareParties, matchLines, normalizeRef, round, toKg } fr
  * explainable, repeatable and cheap, and they are what the operator signs off on.
  * Bump RULES_VERSION whenever a rule's logic or tolerance changes.
  */
-export const RULES_VERSION = "rules-v1";
+// ───────────────────────────── HS codes (weeks 5–6) ─────────────────────────────
+
+const hs6 = (code: string | null | undefined) => (code ?? "").replace(/\D/g, "").slice(0, 6);
+const dotted = (code: string) => (code.length >= 6 ? `${code.slice(0, 4)}.${code.slice(4, 6)}` : code);
+
+/**
+ * Compares the HS code printed on each invoice line with the classifier's answer (or the
+ * operator's decision). A wrong code on the declaration means wrong duty, so mismatches
+ * are warnings for a human, not automatic corrections.
+ */
+const hsCodes: Rule = ({ invoice: inv, hsLines }) => {
+  if (!inv || !inv.lineItems.length) return [];
+  if (!hsLines) {
+    return [
+      {
+        code: "HS_NOT_CHECKED",
+        severity: "INFO",
+        title: "HS codes not checked yet",
+        message: "Run \"Suggest HS codes\" on the invoice to check its tariff classification.",
+        refs: [{ doc: "COMMERCIAL_INVOICE", path: "lineItems", value: null }],
+      },
+    ];
+  }
+  const out: Finding[] = [];
+  for (const l of hsLines) {
+    const path = `lineItems[${l.lineIndex}].hsCode`;
+    const printed = hs6(l.printedCode);
+    const decided = l.status === "ACCEPTED" || l.status === "OVERRIDDEN" ? hs6(l.chosenCode) : "";
+
+    if (decided) {
+      if (printed && printed !== decided) {
+        out.push({
+          code: "HS_PRINTED_WRONG",
+          severity: "ERROR",
+          title: `Invoice HS code differs from the confirmed classification: "${l.description}"`,
+          message: `The invoice shows ${dotted(printed)}, but the confirmed subheading is ${dotted(decided)}. Ask the supplier to correct the invoice before declaring.`,
+          refs: [
+            { doc: "COMMERCIAL_INVOICE", path, value: l.printedCode },
+            { doc: "COMMERCIAL_INVOICE", path: `lineItems[${l.lineIndex}].hsClassification`, value: decided },
+          ],
+        });
+      }
+      continue;
+    }
+
+    if (l.status === "FAILED") {
+      out.push({
+        code: "HS_FAILED",
+        severity: "INFO",
+        title: `HS suggestion failed: "${l.description}"`,
+        message: "The classifier errored on this line. Try again, or classify it manually.",
+        refs: [{ doc: "COMMERCIAL_INVOICE", path, value: l.printedCode }],
+      });
+    } else if (l.status === "NEEDS_EXPERT") {
+      out.push({
+        code: "HS_NEEDS_EXPERT",
+        severity: "WARNING",
+        title: `HS code needs an expert: "${l.description}"`,
+        message: `The classifier wasn't confident enough to suggest a code${l.missingInfo ? `. Missing: ${l.missingInfo}` : ""}.`,
+        refs: [{ doc: "COMMERCIAL_INVOICE", path, value: l.printedCode }],
+      });
+    } else if (l.topCode && printed && printed !== hs6(l.topCode)) {
+      out.push({
+        code: "HS_MISMATCH",
+        severity: "WARNING",
+        title: `Printed HS code differs from suggestion: "${l.description}"`,
+        message: `The invoice shows ${dotted(printed)}; the classifier suggests ${dotted(hs6(l.topCode))} (confidence ${Math.round((l.topConfidence ?? 0) * 100)}%). Accept one of them.`,
+        refs: [
+          { doc: "COMMERCIAL_INVOICE", path, value: l.printedCode },
+          { doc: "COMMERCIAL_INVOICE", path: `lineItems[${l.lineIndex}].hsSuggestion`, value: hs6(l.topCode) },
+        ],
+      });
+    } else if (!printed && l.topCode) {
+      out.push({
+        code: "HS_MISSING",
+        severity: "INFO",
+        title: `No HS code on the invoice: "${l.description}"`,
+        message: `The classifier suggests ${dotted(hs6(l.topCode))}. Confirm it so it can be used in the declaration.`,
+        refs: [{ doc: "COMMERCIAL_INVOICE", path, value: null }],
+      });
+    }
+  }
+  return out;
+};
+
+export const RULES_VERSION = "rules-v2";
 
 export type Severity = "ERROR" | "WARNING" | "INFO";
 
@@ -35,6 +120,22 @@ export type ShipmentDocs = {
   purchaseOrder?: PurchaseOrderData;
   /** Warnings the extraction model raised, per document. */
   extractionWarnings?: Partial<Record<DocTypeKey, string[]>>;
+  /**
+   * HS-code suggestions for the invoice's lines (weeks 5–6). Undefined = classifier never run;
+   * an empty array = run, but the invoice has no lines.
+   */
+  hsLines?: HsLine[];
+};
+
+export type HsLine = {
+  lineIndex: number;
+  description: string;
+  printedCode: string | null;
+  status: "SUGGESTED" | "NEEDS_EXPERT" | "ACCEPTED" | "OVERRIDDEN" | "FAILED";
+  topCode: string | null;
+  topConfidence: number | null;
+  chosenCode: string | null;
+  missingInfo: string | null;
 };
 
 type Rule = (d: ShipmentDocs) => Finding[];
@@ -502,6 +603,7 @@ export const RULES: { name: string; run: Rule }[] = [
   { name: "packingListVsBillOfLading", run: packingListVsBillOfLading },
   { name: "invoiceVsBillOfLading", run: invoiceVsBillOfLading },
   { name: "invoiceVsPurchaseOrder", run: invoiceVsPurchaseOrder },
+  { name: "hsCodes", run: hsCodes },
 ];
 
 const SEVERITY_ORDER: Record<Severity, number> = { ERROR: 0, WARNING: 1, INFO: 2 };

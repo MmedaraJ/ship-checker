@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "../db";
 import type { DocTypeKey } from "../schemas";
-import { RULES_VERSION, runRules, type Finding, type ShipmentDocs } from "./rules";
+import { currentHsSuggestions } from "../hs/current";
+import { RULES_VERSION, runRules, type Finding, type HsLine, type ShipmentDocs } from "./rules";
 
 const DOC_KEY: Record<DocTypeKey, keyof Omit<ShipmentDocs, "extractionWarnings">> = {
   COMMERCIAL_INVOICE: "invoice",
@@ -25,12 +26,33 @@ export async function loadShipmentDocs(shipmentId: string): Promise<ShipmentDocs
   });
 
   const docs: ShipmentDocs = { extractionWarnings: {} };
+  let invoiceDocId: string | null = null;
   for (const d of documents) {
     const run = d.extractions[0];
     const key = DOC_KEY[d.type];
     if (!run || docs[key]) continue; // keep the newest document of each type
     (docs as Record<string, unknown>)[key] = run.output;
     if (run.warnings.length) docs.extractionWarnings![d.type] = run.warnings;
+    if (d.type === "COMMERCIAL_INVOICE") invoiceDocId = d.id;
+  }
+
+  if (invoiceDocId) {
+    const rows = await currentHsSuggestions(invoiceDocId);
+    if (rows.length) {
+      docs.hsLines = rows.map((r): HsLine => {
+        const top = (r.suggestions as unknown as { code: string; confidence: number }[])[0];
+        return {
+          lineIndex: r.lineIndex,
+          description: r.lineDescription,
+          printedCode: r.printedCode,
+          status: r.status,
+          topCode: top?.code ?? null,
+          topConfidence: top?.confidence ?? null,
+          chosenCode: r.chosenCode,
+          missingInfo: r.missingInfo,
+        };
+      });
+    }
   }
   return docs;
 }

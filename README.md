@@ -1,6 +1,6 @@
 # ShipCheck
 
-Upload a shipment's purchase order, commercial invoice, packing list and bill of lading. Claude extracts each document into validated, structured fields. Deterministic rules then check the documents against each other, and an operator reviews what they flag.
+Upload a shipment's purchase order, commercial invoice, packing list and bill of lading. Claude extracts each document into validated, structured fields. Deterministic rules check the documents against each other, a retrieval-augmented agent suggests HS tariff codes for every invoice line, and an operator reviews what they flag.
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Prisma 7 + Postgres · Anthropic SDK · zod 4 · Vitest
 
@@ -11,8 +11,9 @@ cp .env.example .env          # then put your real ANTHROPIC_API_KEY in .env
 npm install                   # also runs `prisma generate`
 npm run db:up                 # Postgres in Docker on :5432
 npx prisma migrate dev        # applies all migrations
+npm run tariff:load           # loads the HS 2022 nomenclature (5,612 subheadings)
 npm run dev                   # http://localhost:3000
-npm test                      # validation rule unit tests
+npm test                      # unit tests
 ```
 
 ## Test data
@@ -60,6 +61,36 @@ Download from Zenodo: https://zenodo.org/records/10371464
 4. **Review.** The operator sees findings on the shipment page and in the **review queue** (`/review`). Each error or warning is marked **Confirm problem** or **False alarm**. A shipment can be **cleared** only when nothing is open and no error is confirmed; **rejecting** requires a note.
 5. **Correct.** If the model misread a field, the operator fixes the JSON with **Correct**. The fix is stored as a new `ExtractionRun` with `source = HUMAN`, the model's original answer is kept, and the checks re-run.
 
+6. **Classify.** On an extracted invoice, **Suggest HS codes** runs the HS agent on every line (below). The operator uses a suggestion or sets another code; the checks then compare it with the code printed on the invoice.
+
+### HS-code suggestions (RAG)
+
+```
+product line ─► PLAN (Claude) ─► RETRIEVE (Postgres full-text) ─► CHOOSE (Claude) ─► GUARDRAILS (code) ─► operator
+               tariff-language     HS 2022, 5,612 subheadings,       up to 3 codes,      only retrieved codes,
+               queries + likely    searched by full path,            confidence +        low confidence →
+               chapters            fused across queries (RRF)        reasoning           NEEDS_EXPERT
+```
+
+- **Why a planning step:** product words aren't tariff words. "Power bank" never appears in the HS; "lithium-ion electric accumulators" does. On the starter set, searching raw descriptions puts the right code in the top 25 for 13 of 20 products; tariff-language queries with chapter hints get 20 of 20, all in the top 5 (`npm run eval:hs -- --retrieval-only` gives the raw baseline).
+- **Search over the full path:** each subheading is indexed as "Section > Chapter > Heading > Subheading", so a subheading that only says "Other" is still findable.
+- **The model can't invent codes:** any code not in the retrieved list is dropped in code, however confident the model is.
+- **Unsure → human:** top confidence under 0.6, or nothing retrieved, routes the line to `NEEDS_EXPERT` with what information is missing.
+- **Full trace stored:** queries, retrieved candidates, suggestions, tokens and latency per line (`HsSuggestion`), so every answer can be debugged and re-evaluated.
+- **Overrides are labeled data:** when the operator picks a different code, that line becomes an eval example.
+
+**Duty rates.** The ECOWAS CET isn't published as open data, so the repo has no duty rates. To show them, export the rates for the codes you care about (e.g. from the Nigeria Customs tariff) into a CSV with `code,rate` columns and run `npm run tariff:rates -- rates.csv`. Codes are stored per HS6 subheading as a min–max range, since national 10-digit lines can differ.
+
+**Evaluate:**
+
+```bash
+npm run eval:hs                          # full pipeline on tariff/hs-eval-starter.csv (20 labeled products)
+npm run eval:hs -- --model claude-haiku-5-5
+npm run eval:hs -- --file my-labels.csv  # columns: description, expected_hs6
+```
+
+Reports retrieval recall, top-1 / top-3 accuracy, heading (4-digit) accuracy, accuracy on confident answers, expert rate, latency and tokens; details go to `out/hs-eval/`. The starter labels are hand-made: grow the set with real CBP CROSS rulings (rulings.cbp.gov) at the 6-digit level, and with operator overrides.
+
 ### The checks
 
 | Area | Rules |
@@ -72,6 +103,7 @@ Download from Zenodo: https://zenodo.org/records/10371464
 | Packing list ↔ bill of lading | package count, gross weight (1% tolerance, any unit), volume |
 | Parties | shipper and consignee agree across documents (legal suffixes ignored; "TO ORDER" consignees allowed) |
 | Invoice ↔ PO | PO reference, currency, Incoterm, supplier and buyer, unit prices, over-shipping (error) vs partial shipment (info), items never ordered |
+| HS codes | printed code vs suggestion (warning), printed code vs operator's confirmed code (error), lines needing an expert, missing codes |
 
 ## Where things live
 
@@ -85,6 +117,13 @@ Download from Zenodo: https://zenodo.org/records/10371464
 | `src/lib/validation/rules.ts` | The checks + `RULES_VERSION` |
 | `src/lib/validation/service.ts` | Loads extractions, runs rules, stores findings, carries decisions forward |
 | `src/app/review/page.tsx` | Review queue + rule precision |
+| `src/lib/hs/classify.ts` | HS agent: plan → retrieve → choose |
+| `src/lib/hs/retrieve.ts` | Full-text retrieval over the tariff + rank fusion |
+| `src/lib/hs/guardrails.ts` | Code-level checks on the model's answer |
+| `src/components/HsPanel.tsx` | HS suggestions, accept/override, search trace |
+| `tariff/` | HS 2022 nomenclature (public domain, UN Comtrade via datasets/harmonized-system) + starter eval set |
+| `scripts/load-tariff.ts` | Loads the nomenclature and optional duty rates |
+| `scripts/eval-hs.ts` | HS classifier eval |
 | `scripts/extract-folder.ts` | Batch-extract a dataset folder without the UI |
 | `scripts/make_test_docs.py` | Generates test shipments with planted errors |
 
@@ -107,10 +146,11 @@ Results go to `./out/<folder>/`: one JSON per file, plus `summary.json`.
 - **Decisions survive re-runs.** A finding's fingerprint (rule + field values) carries the operator's decision forward when checks re-run, so the same problem is never asked about twice. New evidence resets the shipment's sign-off.
 - **Corrections are labeled data.** Human fixes are stored next to the model's answer, never over it. That's the dataset for the extraction evals.
 - **Rule precision is measured.** Confirmed vs false-alarm counts per rule show which rules are too noisy.
+- **Retrieval before generation, with a measured gain.** The HS agent only chooses among tariff lines search found, and the eval shows how much the planning step improves recall.
+- **No new infrastructure.** Retrieval is Postgres full-text search, not a vector database. Swapping in embeddings (pgvector) only changes `retrieve.ts`, and the eval shows whether it helps.
 - **Runs are append-only.** Extraction runs and validation runs are both kept, versioned by `PROMPT_VERSION` and `RULES_VERSION`.
 
 ## Roadmap
 
-- **Weeks 5–6:** HS-code suggestion with RAG over the ECOWAS Common External Tariff.
 - **Weeks 7–8:** eval harness: extraction accuracy against ground truth, model comparison dashboard.
 - **Weeks 9–10:** move the pipeline into Temporal workflows; guardrails and cost tracking.

@@ -81,6 +81,7 @@ model Document {
   status      DocumentStatus  @default(UPLOADED)
   createdAt   DateTime        @default(now())
   extractions ExtractionRun[]
+  hsSuggestions HsSuggestion[]
 
   @@index([shipmentId])
 }
@@ -141,4 +142,63 @@ model Finding {
   @@index([validationRunId])
   @@index([shipmentId, status])
   @@index([code, status])
+}
+
+// ───────────────────────────── weeks 5–6: HS classification ─────────────────────────────
+
+/// One row of the HS 2022 nomenclature: chapter (2 digits), heading (4) or subheading (6).
+/// Loaded by `npm run tariff:load` from tariff/hs-2022.csv (public domain, UN Comtrade).
+model TariffLine {
+  code        String  @id
+  level       Int
+  parentCode  String?
+  section     String?
+  description String
+  /// Chapter > heading > subheading descriptions joined: what full-text search runs on.
+  searchText  String
+  /// ECOWAS CET duty, only if imported with `npm run tariff:rates` (min/max across national lines).
+  dutyRateMin Float?
+  dutyRateMax Float?
+  dutySource  String?
+
+  @@index([level])
+  @@index([parentCode])
+}
+
+enum HsStatus {
+  SUGGESTED     // model gave a confident answer, waiting for the operator
+  NEEDS_EXPERT  // low confidence or nothing fitting was retrieved
+  ACCEPTED      // operator accepted the top suggestion
+  OVERRIDDEN    // operator chose a different code (labeled data for evals)
+  FAILED        // the pipeline errored
+}
+
+/// HS-code suggestion for one invoice line. Keeps the full retrieval trace for debugging and evals.
+model HsSuggestion {
+  id              String   @id @default(cuid())
+  documentId      String
+  document        Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  lineIndex       Int
+  lineDescription String
+  printedCode     String?
+  status          HsStatus
+  /// Search queries the model wrote, in tariff language.
+  queries         Json
+  /// Retrieved tariff lines shown to the model: [{ code, score }].
+  candidates      Json
+  /// Ranked answers: [{ code, confidence, reasoning }]. Codes are guaranteed to be in `candidates`.
+  suggestions     Json
+  missingInfo     String?
+  error           String?
+  chosenCode      String?
+  decisionNote    String?
+  decidedAt       DateTime?
+  model           String
+  promptVersion   String
+  inputTokens     Int?
+  outputTokens    Int?
+  latencyMs       Int
+  createdAt       DateTime @default(now())
+
+  @@index([documentId, lineIndex, createdAt])
 }

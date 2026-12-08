@@ -14,7 +14,10 @@
     "db:studio": "prisma studio",
     "extract:folder": "tsx scripts/extract-folder.ts",
     "postinstall": "prisma generate",
-    "test": "vitest run"
+    "test": "vitest run",
+    "tariff:load": "tsx scripts/load-tariff.ts",
+    "tariff:rates": "tsx scripts/load-tariff.ts rates",
+    "eval:hs": "tsx scripts/eval-hs.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.0",
