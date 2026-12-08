@@ -11,6 +11,7 @@ enum DocumentType {
   COMMERCIAL_INVOICE
   PACKING_LIST
   BILL_OF_LADING
+  PURCHASE_ORDER
 }
 
 enum DocumentStatus {
@@ -25,14 +26,46 @@ enum RunStatus {
   FAILED
 }
 
+/// MODEL = an LLM extraction. HUMAN = an operator's correction (labeled data for evals).
+enum RunSource {
+  MODEL
+  HUMAN
+}
+
+enum ShipmentStatus {
+  NEW           // not validated yet
+  NEEDS_REVIEW  // open errors or warnings
+  READY         // validated, nothing open: waiting for operator sign-off
+  CLEARED       // operator approved
+  REJECTED      // operator rejected
+}
+
+enum Severity {
+  ERROR
+  WARNING
+  INFO
+}
+
+/// CONFIRMED = real problem. DISMISSED = false alarm. These decisions measure rule precision.
+enum FindingStatus {
+  OPEN
+  CONFIRMED
+  DISMISSED
+}
+
 /// One shipment = one set of documents that should describe the same goods.
 model Shipment {
   id          String     @id @default(cuid())
   reference   String
   origin      String?
   destination String?
-  createdAt   DateTime   @default(now())
+  status      ShipmentStatus  @default(NEW)
+  reviewNote  String?
+  reviewedAt  DateTime?
+  createdAt   DateTime        @default(now())
   documents   Document[]
+  validations ValidationRun[]
+  findings    Finding[]
 }
 
 model Document {
@@ -57,6 +90,7 @@ model ExtractionRun {
   id            String    @id @default(cuid())
   documentId    String
   document      Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  source        RunSource @default(MODEL)
   model         String
   promptVersion String
   status        RunStatus
@@ -69,4 +103,42 @@ model ExtractionRun {
   createdAt     DateTime  @default(now())
 
   @@index([documentId, createdAt])
+}
+
+/// One run of the deterministic rules over a shipment's latest extractions.
+model ValidationRun {
+  id           String    @id @default(cuid())
+  shipmentId   String
+  shipment     Shipment  @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  rulesVersion String
+  errorCount   Int
+  warningCount Int
+  infoCount    Int
+  createdAt    DateTime  @default(now())
+  findings     Finding[]
+
+  @@index([shipmentId, createdAt])
+}
+
+model Finding {
+  id              String        @id @default(cuid())
+  validationRunId String
+  validationRun   ValidationRun @relation(fields: [validationRunId], references: [id], onDelete: Cascade)
+  shipmentId      String
+  shipment        Shipment      @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  code            String
+  severity        Severity
+  title           String
+  message         String
+  refs            Json
+  /// Same code + same field values = same problem. Used to carry operator decisions across re-runs.
+  fingerprint     String
+  status          FindingStatus @default(OPEN)
+  resolutionNote  String?
+  resolvedAt      DateTime?
+  createdAt       DateTime      @default(now())
+
+  @@index([validationRunId])
+  @@index([shipmentId, status])
+  @@index([code, status])
 }

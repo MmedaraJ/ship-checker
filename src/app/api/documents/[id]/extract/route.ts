@@ -3,6 +3,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { extractDocument } from "@/lib/extract";
 import { isAllowedMimeType, readUpload } from "@/lib/storage";
+import { validateShipment } from "@/lib/validation/service";
 
 // Extraction runs synchronously for now; it moves into a Temporal workflow in weeks 9-10.
 export const maxDuration = 120;
@@ -53,6 +54,9 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     where: { id },
     data: { status: result.ok ? "EXTRACTED" : "FAILED" },
   });
+
+  // New data → re-run the cross-document checks for the whole shipment.
+  if (result.ok) await validateShipment(doc.shipmentId);
 
   return NextResponse.json(run, { status: result.ok ? 200 : 502 });
 }

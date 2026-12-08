@@ -1,4 +1,5 @@
 type Run = {
+  source: "MODEL" | "HUMAN";
   status: "SUCCEEDED" | "FAILED";
   model: string;
   promptVersion: string;
@@ -64,6 +65,28 @@ function LineItems({ rows }: { rows: unknown[] }) {
 }
 
 export function ExtractionView({ run }: { run: Run }) {
+  if (run.source === "HUMAN") {
+    const output = isPlainObject(run.output) ? run.output : {};
+    return (
+      <div style={{ marginTop: 12 }}>
+        <p className="muted">
+          <span className="badge HUMAN">Corrected by operator</span>
+        </p>
+        {run.warnings.length > 0 && <p className="muted">{run.warnings.join(" · ")}</p>}
+        <dl className="kv">
+          {Object.entries(output).map(([k, v]) => (
+            <div key={k} style={{ display: "contents" }}>
+              <dt>{k}</dt>
+              <dd>
+                <Value v={v} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    );
+  }
+
   const meta = `${run.model} · ${run.promptVersion} · ${(run.latencyMs / 1000).toFixed(1)}s · ${
     run.inputTokens ?? "?"
   } in / ${run.outputTokens ?? "?"} out tokens`;

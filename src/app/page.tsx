@@ -29,6 +29,7 @@ export default async function HomePage() {
                 <th>Reference</th>
                 <th>Route</th>
                 <th>Documents</th>
+                <th>Status</th>
                 <th>Created</th>
               </tr>
             </thead>
@@ -45,6 +46,9 @@ export default async function HomePage() {
                     </td>
                     <td>
                       {extracted}/{s.documents.length} extracted
+                    </td>
+                    <td>
+                      <span className={`badge st-${s.status}`}>{s.status.replace("_", " ")}</span>
                     </td>
                     <td className="muted">{s.createdAt.toISOString().slice(0, 10)}</td>
                   </tr>

@@ -51,3 +51,34 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: 
 .kv dd { margin: 0; word-break: break-word; }
 .null { color: #b5b5ae; font-style: italic; }
 pre { background: #f2f2ee; padding: 12px; border-radius: 8px; overflow: auto; font-size: 12px; }
+
+/* ── weeks 3–4: checks and review ── */
+.nav { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+button.danger { background: #fff; color: var(--bad); border-color: var(--bad); }
+textarea { width: 100%; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px; border: 1px solid var(--border); border-radius: 8px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.ok-text { color: var(--ok); }
+
+.badge.sev-ERROR { color: var(--bad); }
+.badge.sev-WARNING { color: var(--warn); }
+.badge.sev-INFO { color: var(--muted); }
+.badge.HUMAN { color: #6941c6; }
+.badge.st-NEW { color: var(--muted); }
+.badge.st-NEEDS_REVIEW { color: var(--warn); }
+.badge.st-READY { color: var(--accent); }
+.badge.st-CLEARED { color: var(--ok); }
+.badge.st-REJECTED { color: var(--bad); }
+
+.finding { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.finding.ERROR { border-left-color: var(--bad); }
+.finding.WARNING { border-left-color: var(--warn); }
+.finding.INFO { border-left-color: var(--border); }
+.finding.CONFIRMED, .finding.DISMISSED { opacity: 0.7; }
+.finding .refs { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+.finding .decision { display: flex; flex-direction: column; gap: 6px; min-width: 260px; }
+
+.review-bar.status-NEEDS_REVIEW { border-color: #f0c98a; }
+.review-bar.status-READY { border-color: #a9c1ff; }
+.review-bar.status-CLEARED { border-color: #9fd3b6; }
+.review-bar.status-REJECTED { border-color: #f1a9a3; }
+.correction { width: 100%; margin-top: 12px; }
