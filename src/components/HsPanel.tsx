@@ -168,7 +168,7 @@ export function HsPanel({
         </h3>
         {!locked && (
           <button className={lines.length ? "secondary" : ""} onClick={run} disabled={pending || !tariffLoaded}>
-            {pending ? "Classifying… (about 10s per line)" : lines.length ? "Re-run suggestions" : "Suggest HS codes"}
+            {pending ? "Starting…" : lines.length ? "Re-run suggestions" : "Suggest HS codes"}
           </button>
         )}
       </div>

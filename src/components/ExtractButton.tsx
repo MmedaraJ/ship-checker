@@ -25,6 +25,7 @@ export function ExtractButton({
       const body = await res.json().catch(() => ({}));
       setError(body.error ?? "Extraction failed");
     }
+    // 202 = queued in Temporal: the page refreshes itself until the workflow finishes.
     router.refresh();
   }
 

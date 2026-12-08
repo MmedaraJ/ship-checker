@@ -117,3 +117,14 @@ td { font-variant-numeric: tabular-nums; }
 .badge.outcome-missed { color: var(--warn); }
 .badge.outcome-hallucinated { color: #6941c6; }
 .nowrap { white-space: nowrap; }
+
+/* ── weeks 9–10: pipeline, guardrails, cost ── */
+.badge.QUEUED, .badge.CLASSIFYING { color: var(--accent); }
+.badge.escalated { color: var(--bad); margin-left: 6px; }
+.shipment-meta { margin-top: -10px; }
+.live-dot::before { content: "●"; color: var(--accent); margin: 0 4px 0 8px; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+.guardrail-flags { margin: 8px 0; padding-left: 18px; font-size: 13px; }
+.guardrail-flags li.ERROR { color: var(--bad); }
+.guardrail-flags li.WARNING { color: var(--warn); }
+.footer { font-size: 12px; padding-top: 0; }

@@ -9,7 +9,23 @@ type Run = {
   latencyMs: number;
   inputTokens: number | null;
   outputTokens: number | null;
+  costUsd?: number | null;
+  guardrailFlags?: { code: string; severity: "ERROR" | "WARNING"; path: string; message: string }[] | null;
 };
+
+function GuardrailFlags({ flags }: { flags: NonNullable<Run["guardrailFlags"]> }) {
+  if (!flags.length) return null;
+  return (
+    <ul className="guardrail-flags">
+      {flags.map((f, i) => (
+        <li key={i} className={f.severity}>
+          <strong>{f.code.replace(/_/g, " ").toLowerCase()}</strong>
+          {f.path && <code> {f.path}</code>}: {f.message}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
@@ -89,13 +105,14 @@ export function ExtractionView({ run }: { run: Run }) {
 
   const meta = `${run.model} · ${run.promptVersion} · ${(run.latencyMs / 1000).toFixed(1)}s · ${
     run.inputTokens ?? "?"
-  } in / ${run.outputTokens ?? "?"} out tokens`;
+  } in / ${run.outputTokens ?? "?"} out tokens${run.costUsd != null ? ` · $${run.costUsd.toFixed(4)}` : ""}`;
 
   if (run.status === "FAILED") {
     return (
       <div style={{ marginTop: 12 }}>
         <p className="error">Extraction failed: {run.error}</p>
-        <p className="muted">{meta}</p>
+        {run.guardrailFlags && <GuardrailFlags flags={run.guardrailFlags} />}
+        {run.model !== "-" && <p className="muted">{meta}</p>}
         {run.output != null && (
           <details>
             <summary className="muted">Raw model output</summary>
@@ -116,6 +133,7 @@ export function ExtractionView({ run }: { run: Run }) {
           ))}
         </ul>
       )}
+      {run.guardrailFlags && <GuardrailFlags flags={run.guardrailFlags} />}
       <dl className="kv">
         {Object.entries(output).map(([k, v]) => (
           <div key={k} style={{ display: "contents" }}>

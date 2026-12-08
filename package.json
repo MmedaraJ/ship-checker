@@ -18,12 +18,18 @@
     "tariff:load": "tsx scripts/load-tariff.ts",
     "tariff:rates": "tsx scripts/load-tariff.ts rates",
     "eval:hs": "tsx scripts/eval-hs.ts",
-    "eval:extract": "tsx scripts/eval-extract.ts"
+    "eval:extract": "tsx scripts/eval-extract.ts",
+    "worker": "tsx src/temporal/worker.ts",
+    "test:temporal": "vitest run --config vitest.temporal.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.0",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "@temporalio/activity": "^1.27.0",
+    "@temporalio/client": "^1.27.0",
+    "@temporalio/worker": "^1.27.0",
+    "@temporalio/workflow": "^1.27.0",
     "dotenv": "^17.2.0",
     "next": "^16.0.0",
     "pg": "^8.16.0",
@@ -32,6 +38,7 @@
     "zod": "^4.1.0"
   },
   "devDependencies": {
+    "@temporalio/testing": "^1.27.0",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.15.0",
     "@types/react": "^19.2.0",

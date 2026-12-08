@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
+import { DAILY_BUDGET_USD, spendSince, startOfUtcDay } from "@/lib/guardrails/budget";
 
 export const dynamic = "force-dynamic";
 
@@ -92,7 +94,21 @@ async function productionSignals() {
   const confirmed = findings.find((f) => f.status === "CONFIRMED")?._count._all ?? 0;
   const dismissed = findings.find((f) => f.status === "DISMISSED")?._count._all ?? 0;
 
+  // Spend and guardrails (weeks 9–10).
+  const now = new Date();
+  const [today, week] = await Promise.all([spendSince(startOfUtcDay(now)), spendSince(new Date(+now - 7 * 864e5))]);
+  const shipmentCount = await db.shipment.count({ where: { documents: { some: { extractions: { some: { costUsd: { not: null } } } } } } });
+  const allTime = await spendSince(new Date(0));
+  const flaggedRuns = await db.extractionRun.findMany({
+    where: { createdAt: { gte: new Date(+now - 30 * 864e5) }, NOT: { guardrailFlags: { equals: Prisma.DbNull } } },
+    select: { guardrailFlags: true },
+  });
+  const flagCounts = new Map<string, number>();
+  for (const r of flaggedRuns) for (const f of (r.guardrailFlags as { code: string }[] | null) ?? []) flagCounts.set(f.code, (flagCounts.get(f.code) ?? 0) + 1);
+
   return {
+    spend: { today, week, perShipment: shipmentCount ? allTime / shipmentCount : null, dayLimit: DAILY_BUDGET_USD },
+    guardrails: [...flagCounts.entries()].sort((a, b) => b[1] - a[1]),
     extraction: [...byType.entries()].map(([type, v]) => ({ type, ...v, rate: v.docs ? v.corrected / v.docs : 0 })),
     hs: { decided: hsDecided, overridden: hsCount("OVERRIDDEN"), expert: hsCount("NEEDS_EXPERT"), rate: hsDecided ? hsCount("OVERRIDDEN") / hsDecided : null },
     rules: { decided: confirmed + dismissed, dismissed, rate: confirmed + dismissed ? dismissed / (confirmed + dismissed) : null },
@@ -250,6 +266,37 @@ export default async function EvalsPage({ searchParams }: { searchParams: Promis
             <p className="muted">
               {signals.rules.dismissed} of {signals.rules.decided} decided findings were dismissed. Per rule: <Link href="/review">review queue</Link>.
             </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="card">
+        <h2>Spend and guardrails</h2>
+        <div className="grid3">
+          <div>
+            <h3>Model spend</h3>
+            <p className="stat">{usd(signals.spend.today)}</p>
+            <p className="muted">
+              today (UTC) of {usd(signals.spend.dayLimit)} daily budget · {usd(signals.spend.week)} last 7 days ·{" "}
+              {usd(signals.spend.perShipment)} per shipment on average. Evals not included.
+            </p>
+          </div>
+          <div style={{ gridColumn: "span 2" }}>
+            <h3>Guardrail flags, last 30 days</h3>
+            {signals.guardrails.length === 0 ? (
+              <p className="muted">None raised.</p>
+            ) : (
+              <table>
+                <tbody>
+                  {signals.guardrails.map(([code, n]) => (
+                    <tr key={code}>
+                      <td><code>{code}</code></td>
+                      <td>{n}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
         </div>
       </div>

@@ -1,6 +1,9 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "../db";
 import type { InvoiceData } from "../schemas";
+import { costUsd } from "../evals/pricing";
+import { assertBudget, ESTIMATE_USD } from "../guardrails/budget";
+import { GuardrailError, NotFoundError } from "../guardrails/errors";
 import { validateShipment } from "../validation/service";
 import { classifyLine, HS_MODEL, HS_PROMPT_VERSION } from "./classify";
 import { findSubheading } from "./retrieve";
@@ -22,22 +25,26 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number
   return out;
 }
 
-/** Suggests HS codes for every line of an invoice's latest successful extraction, then re-runs the checks. */
+/**
+ * Suggests HS codes for every line of an invoice's latest successful extraction.
+ * The caller re-runs the checks afterwards (inline route or Temporal workflow).
+ */
 export async function classifyInvoice(documentId: string) {
   const doc = await db.document.findUnique({
     where: { id: documentId },
     include: { extractions: { where: { status: "SUCCEEDED" }, orderBy: { createdAt: "desc" }, take: 1 } },
   });
-  if (!doc) throw new Error("Document not found");
-  if (doc.type !== "COMMERCIAL_INVOICE") throw new Error("HS codes are suggested for commercial invoices only.");
+  if (!doc) throw new NotFoundError("Document not found");
+  if (doc.type !== "COMMERCIAL_INVOICE") throw new GuardrailError("HS codes are suggested for commercial invoices only.", "NOT_AN_INVOICE");
   const run = doc.extractions[0];
-  if (!run) throw new Error("Extract the invoice first.");
+  if (!run) throw new GuardrailError("Extract the invoice first.", "NOT_EXTRACTED");
 
   const tariffCount = await db.tariffLine.count({ where: { level: 6 } });
-  if (!tariffCount) throw new Error("The tariff table is empty. Run `npm run tariff:load` first.");
+  if (!tariffCount) throw new GuardrailError("The tariff table is empty. Run `npm run tariff:load` first.", "NO_TARIFF");
 
   const inv = run.output as unknown as InvoiceData;
   const lines = inv.lineItems ?? [];
+  await assertBudget(doc.shipmentId, ESTIMATE_USD.hsLine * lines.length);
 
   const rows = await mapLimit(lines, CONCURRENCY, async (li, lineIndex) => {
     const context = [
@@ -67,6 +74,7 @@ export async function classifyInvoice(documentId: string) {
         inputTokens: r.inputTokens,
         outputTokens: r.outputTokens,
         latencyMs: r.latencyMs,
+        costUsd: costUsd(r.model, r.inputTokens, r.outputTokens),
       };
     } catch (err) {
       return {
@@ -84,8 +92,7 @@ export async function classifyInvoice(documentId: string) {
   });
 
   await db.hsSuggestion.createMany({ data: rows });
-  await validateShipment(doc.shipmentId);
-  return rows;
+  return { shipmentId: doc.shipmentId, rows };
 }
 
 /**

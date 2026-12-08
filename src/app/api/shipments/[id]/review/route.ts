@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { notifyReviewed } from "@/lib/pipeline/dispatch";
 import { clearBlocker, currentFindings } from "@/lib/validation/service";
 
 const Review = z.object({
@@ -28,7 +29,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   const shipment = await db.shipment.update({
     where: { id },
-    data: { status: decision, reviewNote: note || null, reviewedAt: new Date() },
+    data: { status: decision, reviewNote: note || null, reviewedAt: new Date(), reviewDueAt: null },
   });
+  // Stops the review-deadline workflow (Temporal mode) so it doesn't escalate.
+  await notifyReviewed(id, decision);
   return NextResponse.json(shipment);
 }

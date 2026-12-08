@@ -2,7 +2,7 @@
 
 Upload a shipment's purchase order, commercial invoice, packing list and bill of lading. Claude extracts each document into validated, structured fields. Deterministic rules check the documents against each other, a retrieval-augmented agent suggests HS tariff codes for every invoice line, and an operator reviews what they flag.
 
-**Stack:** Next.js 16 (App Router) · TypeScript · Prisma 7 + Postgres · Anthropic SDK · zod 4 · Vitest
+**Stack:** Next.js 16 (App Router) · TypeScript · Prisma 7 + Postgres · Temporal · Anthropic SDK · zod 4 · Vitest
 
 ## Setup
 
@@ -15,6 +15,7 @@ npx prisma generate           # Prisma 7: run after every migrate
 npm run tariff:load           # loads the HS 2022 nomenclature (5,612 subheadings)
 npm run dev                   # http://localhost:3000
 npm test                      # unit tests
+npm run test:temporal         # workflow tests (downloads Temporal's test server on first run)
 ```
 
 ## Test data
@@ -106,6 +107,50 @@ Reports retrieval recall, top-1 / top-3 accuracy, heading (4-digit) accuracy, ac
 | Invoice ↔ PO | PO reference, currency, Incoterm, supplier and buyer, unit prices, over-shipping (error) vs partial shipment (info), items never ordered |
 | HS codes | printed code vs suggestion (warning), printed code vs operator's confirmed code (error), lines needing an expert, missing codes |
 
+## Durable pipeline (Temporal)
+
+By default every step runs inside the API request (`PIPELINE_MODE=inline`). With Temporal, the same steps run as a durable workflow:
+
+```bash
+brew install temporal
+temporal server start-dev            # terminal 1: server + UI at http://localhost:8233
+npm run worker                       # terminal 2
+PIPELINE_MODE=temporal npm run dev   # terminal 3 (or set it in .env)
+```
+
+```
+documentPipelineWorkflow(document)
+  extract ──► classify HS (optional) ──► validate shipment ──► needs a human? ──► start reviewDeadlineWorkflow
+  │ 3 attempts, backoff 10s→20s           │ failure doesn't block validation
+  │ guardrail / budget errors: no retry   │
+  └► on final failure: document marked FAILED with the reason
+
+reviewDeadlineWorkflow(shipment)                         one per shipment, outlives the pipeline run
+  wait for "reviewed" signal (sent by the review API) ── up to REVIEW_SLA_MINUTES
+  └► deadline missed: escalate (flag in review queue, sorted to the top), keep waiting
+```
+
+- **Why Temporal:** model calls fail transiently (overload, timeouts) and take seconds; reviews take hours. A workflow survives worker restarts and deploys, retries only the step that failed, never pays twice for a finished step, and waits for a human for free.
+- **Same code both ways:** `src/lib/pipeline/steps.ts` holds the steps; inline routes and Temporal activities both call it, so tests and guardrails cover both paths.
+- **Errors are typed:** `GuardrailError`, `BudgetExceededError` and `NotFoundError` are non-retryable; `ExtractionFailedError` is retried. Each failed attempt is stored, so retries are visible in the app.
+- **Tested with time skipping:** `npm run test:temporal` checks retries, non-retryable errors, HS failure not blocking validation, and that a 4-hour deadline escalates (in milliseconds).
+- The page refreshes itself while a document is queued or running.
+
+## Guardrails and cost
+
+| Layer | Check | On failure |
+|---|---|---|
+| Input | file not empty, ≤ 20 MB, really a PDF, ≤ `MAX_PAGES` pages | rejected before any model call |
+| Budget | per-shipment (`SHIPMENT_BUDGET_USD`) and daily (`DAILY_BUDGET_USD`) spend, checked before every call | rejected, never retried |
+| Output shape | zod schema (weeks 1–2) | run fails, retried in Temporal |
+| Output plausibility | ISO 6346 container check digits, implausible dates, negative amounts, unusual currencies, malformed HS codes, mostly-empty output | stored on the run, shown as findings |
+| Injection | text in the document that addresses an AI ("ignore previous instructions…") | ERROR finding: check the original |
+| HS codes | model can only choose retrieved codes; low confidence → expert (weeks 5–6) | dropped / routed to a human |
+
+**The check digit earns its place:** on the 25 bol-bench extractions from week 1, it flagged exactly one container number, `GESU5859650` on a faxed B/L. That was the only container the model actually misread (1 of 1 caught, 0 false flags on the other 33).
+
+**Cost** is recorded on every extraction run and HS line at list price (`src/lib/evals/pricing.ts`). The shipment page shows spend against its budget; `/evals` shows spend today, last 7 days, per shipment, and guardrail flags by type.
+
 ## Evals
 
 Two eval scripts score the pipeline against ground truth and save each run to the database; `/evals` compares them.
@@ -150,6 +195,11 @@ Every run stores model, prompt version, rules version, tokens, **cost** (list pr
 | `scripts/load-tariff.ts` | Loads the nomenclature and optional duty rates |
 | `scripts/eval-hs.ts` | HS classifier eval |
 | `scripts/eval-extract.ts` | Extraction eval + planted-problem check |
+| `src/lib/pipeline/steps.ts` | Pipeline steps shared by inline and Temporal paths |
+| `src/lib/pipeline/dispatch.ts` | Inline vs Temporal dispatch, review signal |
+| `src/temporal/workflows.ts` | Document pipeline + review-deadline workflows |
+| `src/temporal/activities.ts` / `worker.ts` | Activities and the worker process |
+| `src/lib/guardrails/` | Input, output and budget guardrails |
 | `src/lib/evals/score.ts` | Field-level scoring against ground truth |
 | `src/lib/evals/pricing.ts` | Model list prices for cost tracking |
 | `src/app/evals/page.tsx` | Evals dashboard |
@@ -178,8 +228,10 @@ Results go to `./out/<folder>/`: one JSON per file, plus `summary.json`.
 - **Retrieval before generation, with a measured gain.** The HS agent only chooses among tariff lines search found, and the eval shows how much the planning step improves recall.
 - **No new infrastructure.** Retrieval is Postgres full-text search, not a vector database. Swapping in embeddings (pgvector) only changes `retrieve.ts`, and the eval shows whether it helps.
 - **Evals measure what operators feel.** Field accuracy alone isn't enough: the test-docs eval re-runs the rules on extracted data, so an extraction mistake shows up as the false alarm it causes.
+- **Durable by default, optional in dev.** Temporal handles retries and human waits; inline mode keeps local development to one process.
+- **Guardrails are layered and cheap first:** file checks and budgets before spending money, schema and plausibility checks after, humans for anything uncertain.
 - **Runs are append-only.** Extraction runs and validation runs are both kept, versioned by `PROMPT_VERSION` and `RULES_VERSION`.
 
 ## Roadmap
 
-- **Weeks 9–10:** move the pipeline into Temporal workflows; guardrails and cost tracking.
+- **Weeks 11–12:** deploy, demo video, write-up.

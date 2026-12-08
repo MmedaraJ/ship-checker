@@ -26,8 +26,14 @@ export default async function ReviewQueuePage() {
       const open = (sev: string) => findings.filter((f) => f.status === "OPEN" && f.severity === sev).length;
       return { ...s, openErrors: open("ERROR"), openWarnings: open("WARNING") };
     })
-    // Most open errors first, then oldest first.
-    .sort((a, b) => b.openErrors - a.openErrors || b.openWarnings - a.openWarnings || +a.createdAt - +b.createdAt);
+    // Escalated (missed deadline) first, then most open errors, then oldest.
+    .sort(
+      (a, b) =>
+        Number(!!b.escalatedAt) - Number(!!a.escalatedAt) ||
+        b.openErrors - a.openErrors ||
+        b.openWarnings - a.openWarnings ||
+        +a.createdAt - +b.createdAt,
+    );
 
   // Rule precision: of the findings an operator decided, how many were real problems?
   // Only the latest run per shipment counts, so re-runs don't double-count a decision.
@@ -73,6 +79,7 @@ export default async function ReviewQueuePage() {
                 <th>Open errors</th>
                 <th>Open warnings</th>
                 <th>Status</th>
+                <th>Review due</th>
                 <th>Waiting since</th>
               </tr>
             </thead>
@@ -89,6 +96,15 @@ export default async function ReviewQueuePage() {
                   <td>{s.openWarnings > 0 ? <span className="badge sev-WARNING">{s.openWarnings}</span> : "0"}</td>
                   <td>
                     <span className={`badge st-${s.status}`}>{s.status.replace("_", " ")}</span>
+                  </td>
+                  <td>
+                    {s.escalatedAt ? (
+                      <span className="badge escalated">Overdue</span>
+                    ) : s.reviewDueAt ? (
+                      <span className="muted">{s.reviewDueAt.toISOString().slice(0, 16).replace("T", " ")}</span>
+                    ) : (
+                      <span className="muted">—</span>
+                    )}
                   </td>
                   <td className="muted">{s.createdAt.toISOString().slice(0, 10)}</td>
                 </tr>

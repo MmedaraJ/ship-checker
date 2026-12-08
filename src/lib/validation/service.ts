@@ -3,6 +3,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { db } from "../db";
 import type { DocTypeKey } from "../schemas";
 import { currentHsSuggestions } from "../hs/current";
+import type { GuardrailFlag } from "../guardrails/output";
 import { RULES_VERSION, runRules, type Finding, type HsLine, type ShipmentDocs } from "./rules";
 
 const DOC_KEY: Record<DocTypeKey, keyof Omit<ShipmentDocs, "extractionWarnings">> = {
@@ -33,6 +34,8 @@ export async function loadShipmentDocs(shipmentId: string): Promise<ShipmentDocs
     if (!run || docs[key]) continue; // keep the newest document of each type
     (docs as Record<string, unknown>)[key] = run.output;
     if (run.warnings.length) docs.extractionWarnings![d.type] = run.warnings;
+    const flags = run.guardrailFlags as GuardrailFlag[] | null;
+    if (flags?.length) (docs.guardrailFlags ??= {})[d.type] = flags;
     if (d.type === "COMMERCIAL_INVOICE") invoiceDocId = d.id;
   }
 

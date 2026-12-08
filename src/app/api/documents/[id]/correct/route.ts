@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
+import { checkExtraction } from "@/lib/guardrails/output";
 import { CORRECTION_SCHEMAS } from "@/lib/schemas";
 import { validateShipment } from "@/lib/validation/service";
 
@@ -28,10 +29,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({ error: "Correction doesn't match the schema:\n" + z.prettifyError(parsed.error) }, { status: 400 });
   }
 
+  // Human corrections go through the same output guardrails: a typo in a container number is caught too.
+  const flags = checkExtraction(doc.type, parsed.data as Record<string, unknown>);
   const run = await db.extractionRun.create({
     data: {
       documentId: id,
       source: "HUMAN",
+      guardrailFlags: flags.length ? (flags as unknown as Prisma.InputJsonValue) : undefined,
       model: "human",
       promptVersion: "manual-correction",
       status: "SUCCEEDED",

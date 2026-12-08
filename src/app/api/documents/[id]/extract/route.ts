@@ -1,62 +1,29 @@
 import { NextResponse } from "next/server";
-import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { extractDocument } from "@/lib/extract";
-import { isAllowedMimeType, readUpload } from "@/lib/storage";
-import { validateShipment } from "@/lib/validation/service";
+import { pipelineErrorResponse, runPipeline } from "@/lib/pipeline/dispatch";
+import type { Step } from "@/temporal/shared";
 
-// Extraction runs synchronously for now; it moves into a Temporal workflow in weeks 9-10.
-export const maxDuration = 120;
+// Inline mode runs the model call inside this request; Temporal mode returns at once.
+export const maxDuration = 300;
 
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
   const doc = await db.document.findUnique({ where: { id } });
   if (!doc) return NextResponse.json({ error: "Document not found" }, { status: 404 });
-  if (!isAllowedMimeType(doc.mimeType)) {
-    return NextResponse.json({ error: "Unsupported file type" }, { status: 415 });
-  }
-  if (doc.status === "EXTRACTING") {
-    return NextResponse.json({ error: "Extraction already running" }, { status: 409 });
+  if (["QUEUED", "EXTRACTING", "CLASSIFYING"].includes(doc.status)) {
+    return NextResponse.json({ error: "This document is already being processed." }, { status: 409 });
   }
 
-  await db.document.update({ where: { id }, data: { status: "EXTRACTING" } });
+  // Optionally suggest HS codes straight after extracting an invoice.
+  const autoClassify = process.env.AUTO_CLASSIFY_HS === "true" && doc.type === "COMMERCIAL_INVOICE";
+  const steps: Step[] = ["extract", ...(autoClassify ? (["classify"] as Step[]) : []), "validate"];
 
-  let bytes: Buffer;
   try {
-    bytes = await readUpload(doc.filePath);
-  } catch {
-    await db.document.update({ where: { id }, data: { status: "FAILED" } });
-    return NextResponse.json({ error: "Stored file could not be read" }, { status: 500 });
+    const result = await runPipeline(id, steps);
+    return NextResponse.json(result, { status: result.mode === "temporal" ? 202 : 200 });
+  } catch (err) {
+    const { status, error } = pipelineErrorResponse(err);
+    return NextResponse.json({ error }, { status });
   }
-  const result = await extractDocument({ bytes, mimeType: doc.mimeType, type: doc.type });
-
-  const run = await db.extractionRun.create({
-    data: {
-      documentId: id,
-      model: result.model,
-      promptVersion: result.promptVersion,
-      status: result.ok ? "SUCCEEDED" : "FAILED",
-      output: result.ok
-        ? (result.output as Prisma.InputJsonValue)
-        : result.raw !== undefined
-          ? (result.raw as Prisma.InputJsonValue)
-          : Prisma.JsonNull,
-      warnings: result.ok ? result.warnings : [],
-      error: result.ok ? null : result.error,
-      inputTokens: result.inputTokens ?? null,
-      outputTokens: result.outputTokens ?? null,
-      latencyMs: result.latencyMs,
-    },
-  });
-
-  await db.document.update({
-    where: { id },
-    data: { status: result.ok ? "EXTRACTED" : "FAILED" },
-  });
-
-  // New data → re-run the cross-document checks for the whole shipment.
-  if (result.ok) await validateShipment(doc.shipmentId);
-
-  return NextResponse.json(run, { status: result.ok ? 200 : 502 });
 }

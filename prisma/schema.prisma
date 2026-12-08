@@ -16,7 +16,9 @@ enum DocumentType {
 
 enum DocumentStatus {
   UPLOADED
+  QUEUED       // waiting for a Temporal worker
   EXTRACTING
+  CLASSIFYING  // HS suggestions running
   EXTRACTED
   FAILED
 }
@@ -62,6 +64,9 @@ model Shipment {
   status      ShipmentStatus  @default(NEW)
   reviewNote  String?
   reviewedAt  DateTime?
+  /// Set by the review-deadline workflow (weeks 9–10).
+  reviewDueAt DateTime?
+  escalatedAt DateTime?
   createdAt   DateTime        @default(now())
   documents   Document[]
   validations ValidationRun[]
@@ -101,9 +106,14 @@ model ExtractionRun {
   inputTokens   Int?
   outputTokens  Int?
   latencyMs     Int
+  /// USD at list price (weeks 9–10). Null for human corrections.
+  costUsd       Float?
+  /// Output guardrail flags: [{ code, severity, path, message }].
+  guardrailFlags Json?
   createdAt     DateTime  @default(now())
 
   @@index([documentId, createdAt])
+  @@index([createdAt])
 }
 
 /// One run of the deterministic rules over a shipment's latest extractions.
@@ -198,9 +208,11 @@ model HsSuggestion {
   inputTokens     Int?
   outputTokens    Int?
   latencyMs       Int
+  costUsd         Float?
   createdAt       DateTime @default(now())
 
   @@index([documentId, lineIndex, createdAt])
+  @@index([createdAt])
 }
 
 // ───────────────────────────── weeks 7–8: evals ─────────────────────────────

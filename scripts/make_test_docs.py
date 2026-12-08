@@ -37,7 +37,7 @@ BASE = {
         "currency": "USD", "incoterm": "CIF", "incoterm_place": "Onne Port, Nigeria", "origin": "Vietnam",
         "pol": "Hai Phong, Vietnam", "pod": "Onne, Nigeria",
         "carrier": "Blue Lotus Shipping Line", "vessel": "MV LOTUS HARMONY", "voyage": "047W",
-        "bl_no": "BLSL2611HPONN04", "containers": [("BLSU4417203", "VN882301")],
+        "bl_no": "BLSL2611HPONN04", "containers": [("BLSU4417208", "VN882301")],
         "items": [
             ("Thai Nguyen green tea, loose leaf, 500g bag", "0902.10", 1200, "BAG", 4.80, 60, 600.0, 672.0),
             ("Oolong tea, vacuum packed, 250g", "0902.30", 800, "PCS", 6.25, 40, 200.0, 236.0),
@@ -53,7 +53,7 @@ BASE = {
         "currency": "USD", "incoterm": "FOB", "incoterm_place": "Shenzhen (Yantian)", "origin": "China",
         "pol": "Yantian, Shenzhen, China", "pod": "Apapa, Lagos, Nigeria",
         "carrier": "Pearl River Container Lines", "vessel": "MV CORAL PIONEER", "voyage": "112S",
-        "bl_no": "PRCL25YTNAPP1158", "containers": [("PRCU7731045", "CN553918")],
+        "bl_no": "PRCL25YTNAPP1158", "containers": [("PRCU7731046", "CN553918")],
         "items": [
             ("USB-C fast charger 20W, white", "8504.40", 3000, "PCS", 2.35, 30, 270.0, 312.0),
             ("Power bank 10000mAh, Li-ion", "8507.60", 1500, "PCS", 6.80, 50, 375.0, 431.5),

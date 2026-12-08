@@ -11,6 +11,9 @@ import { FindingsPanel, type FindingView } from "@/components/FindingsPanel";
 import { ReviewBar } from "@/components/ReviewBar";
 import { HsPanel, type HsLineView, type TariffInfo } from "@/components/HsPanel";
 import { currentHsSuggestions } from "@/lib/hs/current";
+import { AutoRefresh } from "@/components/AutoRefresh";
+import { shipmentSpend, SHIPMENT_BUDGET_USD } from "@/lib/guardrails/budget";
+import { pipelineMode } from "@/lib/pipeline/dispatch";
 
 export const dynamic = "force-dynamic";
 
@@ -82,6 +85,9 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
     ]),
   );
   const tariffLoaded = (await db.tariffLine.count({ where: { level: 6 } })) > 0;
+  const spent = await shipmentSpend(id);
+  const processing = shipment.documents.some((d) => ["QUEUED", "EXTRACTING", "CLASSIFYING"].includes(d.status));
+  const mode = pipelineMode();
 
   return (
     <>
@@ -94,6 +100,12 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
           {shipment.origin ?? "?"} → {shipment.destination ?? "?"}
         </span>
       </h1>
+      <p className="muted shipment-meta">
+        Model spend ${spent.toFixed(3)} of ${SHIPMENT_BUDGET_USD.toFixed(2)} budget · pipeline: {mode}
+        {shipment.reviewDueAt && !shipment.escalatedAt && <> · review due {shipment.reviewDueAt.toISOString().slice(0, 16).replace("T", " ")} UTC</>}
+        {shipment.escalatedAt && <span className="badge escalated"> Escalated: review deadline missed</span>}{" "}
+        <AutoRefresh active={processing} />
+      </p>
 
       <ReviewBar
         shipmentId={shipment.id}
@@ -132,7 +144,7 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
               </div>
               <div className="row">
                 <span className={`badge ${doc.status}`}>{doc.status}</span>
-                <ExtractButton documentId={doc.id} hasRun={!!latest} disabled={doc.status === "EXTRACTING"} />
+                <ExtractButton documentId={doc.id} hasRun={!!latest} disabled={["QUEUED", "EXTRACTING", "CLASSIFYING"].includes(doc.status)} />
                 {latestGood && !signedOff && <CorrectionEditor documentId={doc.id} output={latestGood.output} />}
               </div>
             </div>
@@ -149,6 +161,8 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
                   latencyMs: latest.latencyMs,
                   inputTokens: latest.inputTokens,
                   outputTokens: latest.outputTokens,
+                  costUsd: latest.costUsd,
+                  guardrailFlags: latest.guardrailFlags as never,
                 }}
               />
             )}

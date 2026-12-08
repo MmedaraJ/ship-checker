@@ -7,6 +7,7 @@ import type {
   PurchaseOrderData,
 } from "../schemas";
 import { DOC_TYPE_LABELS } from "../schemas";
+import type { GuardrailFlag } from "../guardrails/output";
 import { approxEqual, compareParties, matchLines, normalizeRef, round, toKg } from "./normalize";
 
 /**
@@ -99,7 +100,7 @@ const hsCodes: Rule = ({ invoice: inv, hsLines }) => {
   return out;
 };
 
-export const RULES_VERSION = "rules-v2";
+export const RULES_VERSION = "rules-v3";
 
 export type Severity = "ERROR" | "WARNING" | "INFO";
 
@@ -125,6 +126,8 @@ export type ShipmentDocs = {
    * an empty array = run, but the invoice has no lines.
    */
   hsLines?: HsLine[];
+  /** Output guardrail flags on each document's current extraction (weeks 9–10). */
+  guardrailFlags?: Partial<Record<DocTypeKey, GuardrailFlag[]>>;
 };
 
 export type HsLine = {
@@ -592,6 +595,25 @@ const invoiceVsPurchaseOrder: Rule = ({ invoice: inv, purchaseOrder: po }) => {
   return out;
 };
 
+// ───────────────────────────── extraction guardrails (weeks 9–10) ─────────────────────────────
+
+/** Surfaces output-guardrail flags (check digits, implausible values, injected text) as findings. */
+const extractionGuardrails: Rule = ({ guardrailFlags }) => {
+  const out: Finding[] = [];
+  for (const [doc, flags] of Object.entries(guardrailFlags ?? {}) as [DocTypeKey, GuardrailFlag[]][]) {
+    for (const f of flags) {
+      out.push({
+        code: `GUARDRAIL_${f.code}`,
+        severity: f.severity,
+        title: `${label(doc)}: ${f.code.replace(/_/g, " ").toLowerCase()}`,
+        message: f.message,
+        refs: [{ doc, path: f.path, value: f.code }],
+      });
+    }
+  }
+  return out;
+};
+
 export const RULES: { name: string; run: Rule }[] = [
   { name: "documentsPresent", run: documentsPresent },
   { name: "wrongDocumentType", run: wrongDocumentType },
@@ -604,6 +626,7 @@ export const RULES: { name: string; run: Rule }[] = [
   { name: "invoiceVsBillOfLading", run: invoiceVsBillOfLading },
   { name: "invoiceVsPurchaseOrder", run: invoiceVsPurchaseOrder },
   { name: "hsCodes", run: hsCodes },
+  { name: "extractionGuardrails", run: extractionGuardrails },
 ];
 
 const SEVERITY_ORDER: Record<Severity, number> = { ERROR: 0, WARNING: 1, INFO: 2 };
