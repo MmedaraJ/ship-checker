@@ -26,7 +26,7 @@ export default async function HomePage() {
         {shipments.length === 0 ? (
           <p className="muted">No shipments yet. Create one above, then upload its documents.</p>
         ) : (
-          <table>
+          <table className="stack">
             <thead>
               <tr>
                 <th>Reference</th>
@@ -41,19 +41,19 @@ export default async function HomePage() {
                 const extracted = s.documents.filter((d) => d.status === "EXTRACTED").length;
                 return (
                   <tr key={s.id}>
-                    <td>
+                    <td data-label="Reference">
                       <Link href={`/shipments/${s.id}`}>{s.reference}</Link>
                     </td>
-                    <td>
+                    <td data-label="Route">
                       {s.origin ?? "?"} → {s.destination ?? "?"}
                     </td>
-                    <td>
+                    <td data-label="Documents">
                       {extracted}/{s.documents.length} extracted
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <span className={`badge st-${s.status}`}>{s.status.replace("_", " ")}</span>
                     </td>
-                    <td className="muted">{s.createdAt.toISOString().slice(0, 10)}</td>
+                    <td data-label="Created" className="muted">{s.createdAt.toISOString().slice(0, 10)}</td>
                   </tr>
                 );
               })}

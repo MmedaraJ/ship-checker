@@ -57,26 +57,28 @@ function LineItems({ rows }: { rows: unknown[] }) {
   const objs = rows.filter(isPlainObject);
   const cols = Array.from(new Set(objs.flatMap((r) => Object.keys(r))));
   return (
-    <table>
-      <thead>
-        <tr>
-          {cols.map((c) => (
-            <th key={c}>{c}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {objs.map((r, i) => (
-          <tr key={i}>
+    <div className="table-wrap">
+      <table>
+        <thead>
+          <tr>
             {cols.map((c) => (
-              <td key={c}>
-                <Value v={r[c]} />
-              </td>
+              <th key={c}>{c}</th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {objs.map((r, i) => (
+            <tr key={i}>
+              {cols.map((c) => (
+                <td key={c}>
+                  <Value v={r[c]} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

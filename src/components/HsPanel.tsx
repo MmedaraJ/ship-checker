@@ -54,7 +54,7 @@ function Line({ l, tariff, locked }: { l: HsLineView; tariff: TariffInfo; locked
 
   return (
     <tr>
-      <td style={{ width: "26%" }}>
+      <td className="hs-line-desc">
         {l.lineDescription}
         {printed && <div className="muted">Invoice: {dot(printed)}</div>}
       </td>
@@ -78,7 +78,7 @@ function Line({ l, tariff, locked }: { l: HsLineView; tariff: TariffInfo; locked
           {l.suggestions.map((s) => (
             <li key={s.code} className={s.code === l.chosenCode ? "chosen" : ""}>
               <div className="row" style={{ gap: 8, justifyContent: "space-between" }}>
-                <div style={{ flex: 1, minWidth: 200 }}>
+                <div style={{ flex: 1, minWidth: "min(200px, 100%)" }}>
                   <strong>{dot(s.code)}</strong> {tariff[s.code]?.description}{" "}
                   {tariff[s.code]?.duty && <span className="muted">· CET {tariff[s.code].duty}</span>}
                   <div className="confidence">
@@ -103,9 +103,9 @@ function Line({ l, tariff, locked }: { l: HsLineView; tariff: TariffInfo; locked
               placeholder="Other code"
               value={override}
               onChange={(e) => setOverride(e.target.value)}
-              style={{ width: 170 }}
+              style={{ width: 170, maxWidth: "100%" }}
             />
-            <input placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ flex: 1 }} />
+            <input placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ flex: 1, minWidth: 140 }} />
             <button className="secondary" onClick={() => decide(override)} disabled={pending || !override.trim()}>
               Set code
             </button>
@@ -175,7 +175,7 @@ export function HsPanel({
       {!tariffLoaded && <p className="error">Tariff table is empty. Run `npm run tariff:load` first.</p>}
       {error && <p className="error">{error}</p>}
       {lines.length > 0 && (
-        <table style={{ marginTop: 8 }}>
+        <table className="hs-lines" style={{ marginTop: 8 }}>
           <tbody>
             {lines.map((l) => (
               <Line key={l.id} l={l} tariff={tariff} locked={locked} />

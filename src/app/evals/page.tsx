@@ -143,45 +143,47 @@ export default async function EvalsPage({ searchParams }: { searchParams: Promis
         {extraction.length === 0 ? (
           <p className="muted">No runs yet. Try <code>npm run eval:extract -- --dataset bol-bench --from-dir out/bol-bench</code> (free: re-scores saved outputs).</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Dataset</th>
-                <th>Model · prompt</th>
-                <th>Docs</th>
-                <th>Field accuracy</th>
-                <th title="Fields where the document shows nothing but the model filled in a value">Hallucinated</th>
-                <th title="Planted problems the rules caught on the extracted documents">Planted caught</th>
-                <th>Cost / doc</th>
-                <th>p50</th>
-                <th>Run</th>
-              </tr>
-            </thead>
-            <tbody>
-              {extraction.map((r) => {
-                const m = r.metrics as Metrics;
-                return (
-                  <tr key={r.id}>
-                    <td>{r.dataset}</td>
-                    <td className="nowrap">
-                      {r.model}
-                      <div className="muted">{r.promptVersion}{r.source !== "live" ? " · re-scored" : ""}</div>
-                    </td>
-                    <td>{r.n}</td>
-                    <td><Bar value={m.fieldAccuracy} /></td>
-                    <td>{pct(m.hallucinationRate, 1)}</td>
-                    <td>
-                      {m.planted ? `${m.planted.caught}/${m.planted.expected}` : "—"}
-                      {m.planted && m.planted.falseAlarms > 0 && <div className="muted">{m.planted.falseAlarms} false alarm{m.planted.falseAlarms > 1 ? "s" : ""}</div>}
-                    </td>
-                    <td>{usd(m.costPerDocUsd)}</td>
-                    <td>{secs(m.p50LatencyMs)}</td>
-                    <td><Link href={`/evals?run=${r.id}`}>{date(r.createdAt)}</Link></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Model · prompt</th>
+                  <th>Docs</th>
+                  <th>Field accuracy</th>
+                  <th title="Fields where the document shows nothing but the model filled in a value">Hallucinated</th>
+                  <th title="Planted problems the rules caught on the extracted documents">Planted caught</th>
+                  <th>Cost / doc</th>
+                  <th>p50</th>
+                  <th>Run</th>
+                </tr>
+              </thead>
+              <tbody>
+                {extraction.map((r) => {
+                  const m = r.metrics as Metrics;
+                  return (
+                    <tr key={r.id}>
+                      <td>{r.dataset}</td>
+                      <td className="nowrap">
+                        {r.model}
+                        <div className="muted">{r.promptVersion}{r.source !== "live" ? " · re-scored" : ""}</div>
+                      </td>
+                      <td>{r.n}</td>
+                      <td><Bar value={m.fieldAccuracy} /></td>
+                      <td>{pct(m.hallucinationRate, 1)}</td>
+                      <td>
+                        {m.planted ? `${m.planted.caught}/${m.planted.expected}` : "—"}
+                        {m.planted && m.planted.falseAlarms > 0 && <div className="muted">{m.planted.falseAlarms} false alarm{m.planted.falseAlarms > 1 ? "s" : ""}</div>}
+                      </td>
+                      <td>{usd(m.costPerDocUsd)}</td>
+                      <td>{secs(m.p50LatencyMs)}</td>
+                      <td><Link href={`/evals?run=${r.id}`}>{date(r.createdAt)}</Link></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
@@ -190,44 +192,46 @@ export default async function EvalsPage({ searchParams }: { searchParams: Promis
         {hs.length === 0 ? (
           <p className="muted">No runs yet. Run <code>npm run eval:hs</code>.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Dataset</th>
-                <th>Model · prompt</th>
-                <th>Lines</th>
-                <th title="Right code among the tariff lines shown to the model">Retrieval recall</th>
-                <th>Top-1</th>
-                <th>Top-3</th>
-                <th title="Accuracy on lines not sent to an expert">Confident acc.</th>
-                <th>Sent to expert</th>
-                <th>Cost / line</th>
-                <th>Run</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hs.map((r) => {
-                const m = r.metrics as Metrics;
-                return (
-                  <tr key={r.id}>
-                    <td>{r.dataset}</td>
-                    <td className="nowrap">
-                      {r.model}
-                      <div className="muted">{r.promptVersion}</div>
-                    </td>
-                    <td>{r.n}</td>
-                    <td><Bar value={m.retrievalRecall} /></td>
-                    <td><Bar value={m.top1} /></td>
-                    <td>{pct(m.top3)}</td>
-                    <td>{pct(m.confidentAccuracy)}</td>
-                    <td>{pct(m.expertRate)}</td>
-                    <td>{usd(m.costPerLineUsd)}</td>
-                    <td><Link href={`/evals?run=${r.id}`}>{date(r.createdAt)}</Link></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Model · prompt</th>
+                  <th>Lines</th>
+                  <th title="Right code among the tariff lines shown to the model">Retrieval recall</th>
+                  <th>Top-1</th>
+                  <th>Top-3</th>
+                  <th title="Accuracy on lines not sent to an expert">Confident acc.</th>
+                  <th>Sent to expert</th>
+                  <th>Cost / line</th>
+                  <th>Run</th>
+                </tr>
+              </thead>
+              <tbody>
+                {hs.map((r) => {
+                  const m = r.metrics as Metrics;
+                  return (
+                    <tr key={r.id}>
+                      <td>{r.dataset}</td>
+                      <td className="nowrap">
+                        {r.model}
+                        <div className="muted">{r.promptVersion}</div>
+                      </td>
+                      <td>{r.n}</td>
+                      <td><Bar value={m.retrievalRecall} /></td>
+                      <td><Bar value={m.top1} /></td>
+                      <td>{pct(m.top3)}</td>
+                      <td>{pct(m.confidentAccuracy)}</td>
+                      <td>{pct(m.expertRate)}</td>
+                      <td>{usd(m.costPerLineUsd)}</td>
+                      <td><Link href={`/evals?run=${r.id}`}>{date(r.createdAt)}</Link></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
@@ -281,7 +285,7 @@ export default async function EvalsPage({ searchParams }: { searchParams: Promis
               {usd(signals.spend.perShipment)} per shipment on average. Evals not included.
             </p>
           </div>
-          <div style={{ gridColumn: "span 2" }}>
+          <div className="span2">
             <h3>Guardrail flags, last 30 days</h3>
             {signals.guardrails.length === 0 ? (
               <p className="muted">None raised.</p>
@@ -308,39 +312,41 @@ export default async function EvalsPage({ searchParams }: { searchParams: Promis
         {runs.length === 0 ? (
           <p className="muted">No eval runs yet.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>When</th>
-                <th>Kind</th>
-                <th>Dataset</th>
-                <th>Model · prompt</th>
-                <th>n</th>
-                <th>Headline</th>
-                <th>Cost</th>
-                <th>Commit</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody>
-              {runs.map((r) => {
-                const m = r.metrics as Metrics;
-                return (
-                  <tr key={r.id} className={r.id === runId ? "selected-row" : ""}>
-                    <td><Link href={`/evals?run=${r.id}`}>{date(r.createdAt)}</Link></td>
-                    <td>{r.kind}</td>
-                    <td>{r.dataset}</td>
-                    <td className="nowrap">{r.model}<div className="muted">{r.promptVersion}</div></td>
-                    <td>{r.n}</td>
-                    <td>{r.kind === "HS" ? `top-1 ${pct(m.top1)}` : `fields ${pct(m.fieldAccuracy, 1)}`}</td>
-                    <td>{usd(r.costUsd)}</td>
-                    <td><code>{r.gitCommit ?? "—"}</code></td>
-                    <td className="muted">{r.note ?? (r.source !== "live" ? r.source : "")}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Kind</th>
+                  <th>Dataset</th>
+                  <th>Model · prompt</th>
+                  <th>n</th>
+                  <th>Headline</th>
+                  <th>Cost</th>
+                  <th>Commit</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {runs.map((r) => {
+                  const m = r.metrics as Metrics;
+                  return (
+                    <tr key={r.id} className={r.id === runId ? "selected-row" : ""}>
+                      <td><Link href={`/evals?run=${r.id}`}>{date(r.createdAt)}</Link></td>
+                      <td>{r.kind}</td>
+                      <td>{r.dataset}</td>
+                      <td className="nowrap">{r.model}<div className="muted">{r.promptVersion}</div></td>
+                      <td>{r.n}</td>
+                      <td>{r.kind === "HS" ? `top-1 ${pct(m.top1)}` : `fields ${pct(m.fieldAccuracy, 1)}`}</td>
+                      <td>{usd(r.costUsd)}</td>
+                      <td><code>{r.gitCommit ?? "—"}</code></td>
+                      <td className="muted">{r.note ?? (r.source !== "live" ? r.source : "")}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </>
@@ -423,67 +429,73 @@ function RunDetail({
       {planted?.perShipment && (
         <>
           <h3 style={{ marginTop: 16 }}>Planted problems, end to end</h3>
-          <table>
-            <thead>
-              <tr><th>Shipment</th><th>Planted</th><th>Caught</th><th>Missed</th><th>False alarms</th></tr>
-            </thead>
-            <tbody>
-              {planted.perShipment.map((p) => (
-                <tr key={p.shipment}>
-                  <td>{p.shipment}</td>
-                  <td>{p.expected.join(", ") || "none (clean)"}</td>
-                  <td>{p.caught.join(", ") || "—"}</td>
-                  <td className={p.missed.length ? "error" : ""}>{p.missed.join(", ") || "—"}</td>
-                  <td className={p.falseAlarms.length ? "warn-text" : ""}>{p.falseAlarms.join(", ") || "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Shipment</th><th>Planted</th><th>Caught</th><th>Missed</th><th>False alarms</th></tr>
+              </thead>
+              <tbody>
+                {planted.perShipment.map((p) => (
+                  <tr key={p.shipment}>
+                    <td>{p.shipment}</td>
+                    <td>{p.expected.join(", ") || "none (clean)"}</td>
+                    <td>{p.caught.join(", ") || "—"}</td>
+                    <td className={p.missed.length ? "error" : ""}>{p.missed.join(", ") || "—"}</td>
+                    <td className={p.falseAlarms.length ? "warn-text" : ""}>{p.falseAlarms.join(", ") || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
 
       {fields.length > 0 && (
         <>
           <h3 style={{ marginTop: 16 }}>Fields, weakest first</h3>
-          <table>
-            <thead>
-              <tr><th>Field</th><th>Accuracy</th><th>Wrong</th><th>Missed</th><th>Hallucinated</th><th>Scored</th></tr>
-            </thead>
-            <tbody>
-              {fields.slice(0, 25).map((f) => (
-                <tr key={f.field}>
-                  <td><code>{f.field}</code></td>
-                  <td><Bar value={f.accuracy} /></td>
-                  <td>{f.wrong || ""}</td>
-                  <td>{f.missed || ""}</td>
-                  <td className={f.hallucinated ? "error" : ""}>{f.hallucinated || ""}</td>
-                  <td className="muted">{f.total}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Field</th><th>Accuracy</th><th>Wrong</th><th>Missed</th><th>Hallucinated</th><th>Scored</th></tr>
+              </thead>
+              <tbody>
+                {fields.slice(0, 25).map((f) => (
+                  <tr key={f.field}>
+                    <td><code>{f.field}</code></td>
+                    <td><Bar value={f.accuracy} /></td>
+                    <td>{f.wrong || ""}</td>
+                    <td>{f.missed || ""}</td>
+                    <td className={f.hallucinated ? "error" : ""}>{f.hallucinated || ""}</td>
+                    <td className="muted">{f.total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
 
       {failures.length > 0 && (
         <>
           <h3 style={{ marginTop: 16 }}>Failures {failures.length > 100 && <span className="muted">(first 100 of {failures.length})</span>}</h3>
-          <table>
-            <thead>
-              <tr><th>Document</th><th>Field</th><th>Outcome</th><th>Expected</th><th>Got</th></tr>
-            </thead>
-            <tbody>
-              {failures.slice(0, 100).map((f, i) => (
-                <tr key={i}>
-                  <td>{f.doc}</td>
-                  <td><code>{f.path}</code>{run.kind === "HS" && <div className="muted">{f.field}</div>}</td>
-                  <td><span className={`badge outcome-${f.outcome}`}>{f.outcome}</span></td>
-                  <td>{show(f.expected)}</td>
-                  <td>{show(f.got)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Document</th><th>Field</th><th>Outcome</th><th>Expected</th><th>Got</th></tr>
+              </thead>
+              <tbody>
+                {failures.slice(0, 100).map((f, i) => (
+                  <tr key={i}>
+                    <td>{f.doc}</td>
+                    <td><code>{f.path}</code>{run.kind === "HS" && <div className="muted">{f.field}</div>}</td>
+                    <td><span className={`badge outcome-${f.outcome}`}>{f.outcome}</span></td>
+                    <td>{show(f.expected)}</td>
+                    <td>{show(f.got)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </div>

@@ -71,7 +71,7 @@ export default async function ReviewQueuePage() {
         {queue.length === 0 ? (
           <p className="muted">Nothing to review. Shipments appear here after their documents are extracted.</p>
         ) : (
-          <table>
+          <table className="stack">
             <thead>
               <tr>
                 <th>Shipment</th>
@@ -86,18 +86,18 @@ export default async function ReviewQueuePage() {
             <tbody>
               {queue.map((s) => (
                 <tr key={s.id}>
-                  <td>
+                  <td data-label="Shipment">
                     <Link href={`/shipments/${s.id}`}>{s.reference}</Link>
                   </td>
-                  <td>
+                  <td data-label="Route">
                     {s.origin ?? "?"} → {s.destination ?? "?"}
                   </td>
-                  <td>{s.openErrors > 0 ? <span className="badge sev-ERROR">{s.openErrors}</span> : "0"}</td>
-                  <td>{s.openWarnings > 0 ? <span className="badge sev-WARNING">{s.openWarnings}</span> : "0"}</td>
-                  <td>
+                  <td data-label="Open errors">{s.openErrors > 0 ? <span className="badge sev-ERROR">{s.openErrors}</span> : "0"}</td>
+                  <td data-label="Open warnings">{s.openWarnings > 0 ? <span className="badge sev-WARNING">{s.openWarnings}</span> : "0"}</td>
+                  <td data-label="Status">
                     <span className={`badge st-${s.status}`}>{s.status.replace("_", " ")}</span>
                   </td>
-                  <td>
+                  <td data-label="Review due">
                     {s.escalatedAt ? (
                       <span className="badge escalated">Overdue</span>
                     ) : s.reviewDueAt ? (
@@ -106,7 +106,7 @@ export default async function ReviewQueuePage() {
                       <span className="muted">—</span>
                     )}
                   </td>
-                  <td className="muted">{s.createdAt.toISOString().slice(0, 10)}</td>
+                  <td data-label="Waiting since" className="muted">{s.createdAt.toISOString().slice(0, 10)}</td>
                 </tr>
               ))}
             </tbody>
@@ -130,28 +130,30 @@ export default async function ReviewQueuePage() {
         {precision.length === 0 ? (
           <p className="muted">No decisions yet.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Rule</th>
-                <th>Confirmed</th>
-                <th>False alarms</th>
-                <th>Precision</th>
-              </tr>
-            </thead>
-            <tbody>
-              {precision.map((r) => (
-                <tr key={r.code}>
-                  <td>
-                    <code>{r.code}</code>
-                  </td>
-                  <td>{r.confirmed}</td>
-                  <td>{r.dismissed}</td>
-                  <td>{(r.precision * 100).toFixed(0)}%</td>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Confirmed</th>
+                  <th>False alarms</th>
+                  <th>Precision</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {precision.map((r) => (
+                  <tr key={r.code}>
+                    <td>
+                      <code>{r.code}</code>
+                    </td>
+                    <td>{r.confirmed}</td>
+                    <td>{r.dismissed}</td>
+                    <td>{(r.precision * 100).toFixed(0)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </>

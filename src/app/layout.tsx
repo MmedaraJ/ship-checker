@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" className="brand">
             ShipCheck
           </Link>
-          <span className="muted">Shipment document checks</span>
+          <span className="muted tagline">Shipment document checks</span>
           <nav className="nav">
             <Link href="/">Shipments</Link>
             <Link href="/review">Review queue</Link>

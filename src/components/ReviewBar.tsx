@@ -69,7 +69,7 @@ export function ReviewBar({
       {!readOnly && !signedOff && status !== "NEW" && (
         <div className="row" style={{ marginTop: 12 }}>
           <input
-            style={{ flex: 1, minWidth: 220 }}
+            style={{ flex: 1, minWidth: "min(220px, 100%)" }}
             placeholder="Review note (required to reject)"
             value={note}
             onChange={(e) => setNote(e.target.value)}

@@ -45,7 +45,7 @@ function FindingRow({ f, locked }: { f: FindingView; locked: boolean }) {
   return (
     <div className={`finding ${f.severity} ${f.status}`}>
       <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
-        <div style={{ flex: 1, minWidth: 260 }}>
+        <div style={{ flex: 1, minWidth: "min(260px, 100%)" }}>
           <div className="row" style={{ gap: 8 }}>
             <span className={`badge sev-${f.severity}`}>{f.severity}</span>
             <strong>{f.title}</strong>
