@@ -96,3 +96,24 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .badge.hs-NEEDS_EXPERT { color: var(--warn); }
 button.linkish { background: none; border: none; color: var(--accent); padding: 4px 0; font-size: 13px; }
 .hs-trace { font-size: 12px; margin-top: 2px; }
+
+/* ── weeks 7–8: evals ── */
+.metric-bar { display: inline-flex; align-items: center; gap: 8px; min-width: 150px; }
+.metric-bar .track { display: inline-block; width: 100px; height: 8px; background: #ececE8; border-radius: 4px; overflow: hidden; }
+.metric-bar .fill { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.metric-bar .value { font-variant-numeric: tabular-nums; font-size: 13px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) { .grid3 { grid-template-columns: 1fr; } }
+.grid3 h3, .card h3 { font-size: 14px; margin: 0 0 6px; }
+.stat { font-size: 26px; font-weight: 650; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.tile .stat { font-size: 20px; }
+td { font-variant-numeric: tabular-nums; }
+.selected-row td { background: #f3f6ff; }
+.warn-text { color: var(--warn); }
+.badge.outcome-wrong { color: var(--bad); }
+.badge.outcome-missed { color: var(--warn); }
+.badge.outcome-hallucinated { color: #6941c6; }
+.nowrap { white-space: nowrap; }

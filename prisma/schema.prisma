@@ -202,3 +202,36 @@ model HsSuggestion {
 
   @@index([documentId, lineIndex, createdAt])
 }
+
+// ───────────────────────────── weeks 7–8: evals ─────────────────────────────
+
+/// One evaluation run: a dataset scored against ground truth with one model + prompt version.
+model EvalRun {
+  id            String   @id @default(cuid())
+  /// EXTRACTION or HS
+  kind          String
+  dataset       String
+  model         String
+  promptVersion String
+  rulesVersion  String?
+  /// "live" (called the model) or "saved:<dir>" (re-scored earlier outputs)
+  source        String
+  n             Int
+  /// Headline numbers: accuracy, hallucination rate, planted-error recall, cost per doc…
+  metrics       Json
+  /// Accuracy broken down by document type, layout template, scan condition.
+  slices        Json
+  /// Per-field accuracy, worst first.
+  fields        Json
+  /// Non-correct field scores with document id, expected and extracted values (capped).
+  failures      Json
+  inputTokens   Int
+  outputTokens  Int
+  costUsd       Float?
+  durationMs    Int
+  gitCommit     String?
+  note          String?
+  createdAt     DateTime @default(now())
+
+  @@index([kind, createdAt])
+}

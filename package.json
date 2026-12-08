@@ -17,7 +17,8 @@
     "test": "vitest run",
     "tariff:load": "tsx scripts/load-tariff.ts",
     "tariff:rates": "tsx scripts/load-tariff.ts rates",
-    "eval:hs": "tsx scripts/eval-hs.ts"
+    "eval:hs": "tsx scripts/eval-hs.ts",
+    "eval:extract": "tsx scripts/eval-extract.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.0",

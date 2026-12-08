@@ -4,6 +4,7 @@
  *   npm run eval:hs                                   # full pipeline on tariff/hs-eval-starter.csv
  *   npm run eval:hs -- --retrieval-only               # free baseline: raw description → search only
  *   npm run eval:hs -- --file my-set.csv --limit 10 --model claude-haiku-5-5
+ *   npm run eval:hs -- --note "hs-v2: chapter notes in prompt" --no-save
  *
  * Metrics:
  *   retrieval recall  expected code is among the tariff lines shown to the model
@@ -12,7 +13,8 @@
  *   confident acc.    accuracy on lines the pipeline did NOT send to an expert
  *   expert rate       share of lines routed to NEEDS_EXPERT
  *
- * Writes the full per-line results to out/hs-eval/<timestamp>.json.
+ * Writes the full per-line results to out/hs-eval/<timestamp>.json and saves an EvalRun
+ * (shown on /evals) unless --no-save or --retrieval-only.
  */
 import "dotenv/config";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -21,6 +23,8 @@ import { db } from "../src/lib/db";
 import { classifyLine, HS_MODEL, HS_PROMPT_VERSION } from "../src/lib/hs/classify";
 import { parseCsv } from "../src/lib/hs/csv";
 import { retrieveCandidates } from "../src/lib/hs/retrieve";
+import { costUsd } from "../src/lib/evals/pricing";
+import { saveEvalRun } from "../src/lib/evals/store";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -47,6 +51,9 @@ async function main() {
   const limit = Number(arg("limit") ?? Infinity);
   const model = arg("model") ?? HS_MODEL;
   const retrievalOnly = process.argv.includes("--retrieval-only");
+  const save = !process.argv.includes("--no-save") && !retrievalOnly;
+  const note = arg("note");
+  const started = Date.now();
 
   const tariffLines = await db.tariffLine.count({ where: { level: 6 } });
   if (!tariffLines) throw new Error("The tariff table is empty. Run `npm run tariff:load` first.");
@@ -133,6 +140,47 @@ async function main() {
   const outFile = path.join(outDir, `${new Date().toISOString().replace(/[:.]/g, "-")}${retrievalOnly ? "-retrieval" : ""}.json`);
   await writeFile(outFile, JSON.stringify({ summary, results }, null, 2));
   console.log(`\nDetails: ${outFile}`);
+
+  if (save) {
+    const cost = costUsd(model, tokensIn, tokensOut);
+    // Slices by HS chapter of the expected code: shows which product families are hard.
+    const chapters = new Map<string, Result[]>();
+    for (const r of results) chapters.set(r.expected.slice(0, 2), [...(chapters.get(r.expected.slice(0, 2)) ?? []), r]);
+    const run = await saveEvalRun({
+      kind: "HS",
+      dataset: path.basename(file),
+      model,
+      promptVersion: HS_PROMPT_VERSION,
+      source: "live",
+      n,
+      metrics: { ...summary, costPerLineUsd: cost != null ? cost / n : null },
+      slices: [...chapters.entries()].map(([ch, rs]) => ({
+        dimension: "chapter",
+        value: ch,
+        docs: rs.length,
+        fields: rs.length,
+        accuracy: rs.filter((r) => r.top[0] === r.expected).length / rs.length,
+        hallucinated: 0,
+      })),
+      fields: [],
+      failures: results
+        .filter((r) => r.top[0] !== r.expected)
+        .map((r) => ({
+          doc: r.description,
+          path: "hs6",
+          field: r.retrievalRank == null ? "not retrieved" : "wrong choice",
+          outcome: r.top.length ? "wrong" : "missed",
+          expected: r.expected,
+          got: r.top.join(", ") || null,
+        })),
+      inputTokens: tokensIn,
+      outputTokens: tokensOut,
+      costUsd: cost,
+      durationMs: Date.now() - started,
+      note,
+    });
+    console.log(`Saved eval run ${run.id} → open /evals`);
+  }
 }
 
 main()

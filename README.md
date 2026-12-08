@@ -11,6 +11,7 @@ cp .env.example .env          # then put your real ANTHROPIC_API_KEY in .env
 npm install                   # also runs `prisma generate`
 npm run db:up                 # Postgres in Docker on :5432
 npx prisma migrate dev        # applies all migrations
+npx prisma generate           # Prisma 7: run after every migrate
 npm run tariff:load           # loads the HS 2022 nomenclature (5,612 subheadings)
 npm run dev                   # http://localhost:3000
 npm test                      # unit tests
@@ -105,6 +106,30 @@ Reports retrieval recall, top-1 / top-3 accuracy, heading (4-digit) accuracy, ac
 | Invoice ↔ PO | PO reference, currency, Incoterm, supplier and buyer, unit prices, over-shipping (error) vs partial shipment (info), items never ordered |
 | HS codes | printed code vs suggestion (warning), printed code vs operator's confirmed code (error), lines needing an expert, missing codes |
 
+## Evals
+
+Two eval scripts score the pipeline against ground truth and save each run to the database; `/evals` compares them.
+
+```bash
+npm run eval:extract                                            # both datasets, live
+npm run eval:extract -- --dataset bol-bench --model claude-haiku-5-5
+npm run eval:extract -- --dataset bol-bench --from-dir out/bol-bench   # re-score saved outputs: free
+npm run eval:extract -- --dataset test-docs --note "prompt v3"         # --no-save to skip the DB
+npm run eval:hs                                                 # HS classifier (see above)
+```
+
+**Extraction scoring** (`src/lib/evals/score.ts`) compares every ground-truth field after normalisation (case and punctuation for reference numbers, `Third Party` = `THIRD_PARTY`, weights in any unit, container numbers as unordered sets, line items paired by description). Each field is **correct**, **wrong**, **missed** (left empty) or **hallucinated** (filled in when the document has nothing). Hallucinations are tracked separately because they're the most dangerous error in customs work.
+
+Results are broken down **by document type, layout template and scan condition** (digital / scan / fax), with the weakest fields and every failure (expected vs extracted) on the run page.
+
+**End to end, test-docs:** after extracting a shipment's four documents, the validation rules run on the *extracted* data and the result is compared with the planted problems. That gives the number an operator cares about: problems caught, problems missed, and false alarms caused by extraction mistakes.
+
+**Production signals** on `/evals` come from real use: share of documents an operator had to correct, HS override rate, and rule false-alarm rate.
+
+Every run stores model, prompt version, rules version, tokens, **cost** (list prices in `src/lib/evals/pricing.ts`), latency and the **git commit**, so any number can be traced back to the code that produced it.
+
+**First results** (re-scoring week 1's bol-bench outputs, Sonnet 5.5, `extract-v2`): 95.4% of fields correct, 0 hallucinated, 14/25 documents perfect, $0.02 per document. Faxed copies were weakest (87%) with digit misreads in seal and reference numbers; dates were missed on US trucking layouts, where the prompt's "ambiguous date → null" rule fired; and the carrier name sometimes included its SCAC code.
+
 ## Where things live
 
 | Path | What |
@@ -124,6 +149,10 @@ Reports retrieval recall, top-1 / top-3 accuracy, heading (4-digit) accuracy, ac
 | `tariff/` | HS 2022 nomenclature (public domain, UN Comtrade via datasets/harmonized-system) + starter eval set |
 | `scripts/load-tariff.ts` | Loads the nomenclature and optional duty rates |
 | `scripts/eval-hs.ts` | HS classifier eval |
+| `scripts/eval-extract.ts` | Extraction eval + planted-problem check |
+| `src/lib/evals/score.ts` | Field-level scoring against ground truth |
+| `src/lib/evals/pricing.ts` | Model list prices for cost tracking |
+| `src/app/evals/page.tsx` | Evals dashboard |
 | `scripts/extract-folder.ts` | Batch-extract a dataset folder without the UI |
 | `scripts/make_test_docs.py` | Generates test shipments with planted errors |
 
@@ -148,9 +177,9 @@ Results go to `./out/<folder>/`: one JSON per file, plus `summary.json`.
 - **Rule precision is measured.** Confirmed vs false-alarm counts per rule show which rules are too noisy.
 - **Retrieval before generation, with a measured gain.** The HS agent only chooses among tariff lines search found, and the eval shows how much the planning step improves recall.
 - **No new infrastructure.** Retrieval is Postgres full-text search, not a vector database. Swapping in embeddings (pgvector) only changes `retrieve.ts`, and the eval shows whether it helps.
+- **Evals measure what operators feel.** Field accuracy alone isn't enough: the test-docs eval re-runs the rules on extracted data, so an extraction mistake shows up as the false alarm it causes.
 - **Runs are append-only.** Extraction runs and validation runs are both kept, versioned by `PROMPT_VERSION` and `RULES_VERSION`.
 
 ## Roadmap
 
-- **Weeks 7–8:** eval harness: extraction accuracy against ground truth, model comparison dashboard.
 - **Weeks 9–10:** move the pipeline into Temporal workflows; guardrails and cost tracking.
